@@ -1,0 +1,40 @@
+# Fasteda Drive 运行配置说明（版本号见 `fasteda-drive version` 或 /healthz）
+# 注意：当前版本仅从环境变量读取配置（不会自动加载 YAML 文件）。
+# systemd 部署时请将下列变量写入 /etc/fasteda-drive/env（权限 600）。
+#
+# 当前构建仅支持 SQLite（postgres:// 未支持）；Redis 分布式锁未实现。
+# 公网访问请保持默认回环监听，并通过 Nginx/Caddy 等反向代理提供 TLS。
+
+# 必填（至少 16 字符随机串，禁止使用默认占位值）
+FASTEDA_JWT_SECRET=<replace-with-random-48-hex>
+
+# 管理员初始化（二选一，均为可选）：
+#  1) 不设置 FASTEDA_ADMIN_PASSWORD：服务正常启动，首次用浏览器访问会出现「初始化向导」，在页面设置管理员密码；
+#  2) 设置下面两项：首次启动自动创建管理员（完成后可从环境变量移除）。
+# FASTEDA_ADMIN_EMAIL=admin@fasteda.local
+# FASTEDA_ADMIN_PASSWORD=<replace-with-strong-password>
+
+# 监听与地址
+FASTEDA_LISTEN=127.0.0.1:8080
+FASTEDA_PUBLIC_URL=http://127.0.0.1:8080
+# FASTEDA_INTERNAL_URL=http://host.docker.internal:8088
+
+# 数据与 SQLite
+FASTEDA_DATA_DIR=/var/lib/fasteda-drive
+FASTEDA_DATABASE_URL=sqlite:///var/lib/fasteda-drive/fasteda.db
+
+# Office 套件（builtin | onlyoffice | collabora）
+FASTEDA_OFFICE_PROVIDER=builtin
+# FASTEDA_OFFICE_DS_URL=http://127.0.0.1:8088
+# FASTEDA_OFFICE_JWT_SECRET=<replace-with-random-48-hex>
+
+# 安全默认项（生产建议保持 false）
+FASTEDA_MOCK_DIRECTORY=false
+# 仅在 FASTEDA_MOCK_DIRECTORY=true（演示用 AD/IPA 目录）时生效；留空则每次启动随机生成并写入启动日志
+# FASTEDA_MOCK_DIRECTORY_PASSWORD=
+FASTEDA_ALLOW_REGISTER=false
+# 管理员可在此目录范围内添加存储位置（NAS/NFS/SMB 挂载点等），多个用逗号分隔；留空则仅允许 <数据目录>/storages
+FASTEDA_STORAGE_ROOTS=
+
+# 默认单空间配额（字节，默认 10 GiB）
+FASTEDA_QUOTA_BYTES=10737418240

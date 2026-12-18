@@ -1,0 +1,24 @@
+[Unit]
+Description=Fasteda Drive
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/fasteda-drive/env
+WorkingDirectory=/var/lib/fasteda-drive
+ExecStart=/opt/fasteda-drive/bin/fasteda-drive serve
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65535
+# 安全加固（与 --install 生成的单元一致）
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+# 若在管理后台把存储位置配置到 NAS/NFS 挂载点（FASTEDA_STORAGE_ROOTS），需把该目录追加到 ReadWritePaths
+ReadWritePaths=/var/lib/fasteda-drive /var/log/fasteda-drive
+
+[Install]
+WantedBy=multi-user.target

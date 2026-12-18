@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fasteda Drive 同步盘</title>
+<link rel="icon" type="image/png" href="/logo.png">
+<style>
+  :root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--muted:#64748b;--border:#e2e8f0;--accent:#10b981;--accent-dark:#059669;--danger:#ef4444}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+  .wrap{max-width:820px;margin:0 auto;padding:20px}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+  .logo{width:38px;height:38px}
+  .badge{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#d1fae5;color:#065f46}
+  .badge.paused{background:#fef3c7;color:#92400e}
+  .badge.error{background:#fee2e2;color:#991b1b}
+  .badge.syncing{background:#dbeafe;color:#1e40af}
+  .badge.unconfigured{background:#e2e8f0;color:#475569}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .card h3{margin:0 0 10px;font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:12px 0}
+  .stat{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center}
+  .stat .num{font-size:20px;font-weight:700}
+  .stat .lbl{font-size:12px;color:var(--muted);margin-top:2px}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+  button{border:1px solid var(--border);background:#fff;color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent-dark)}
+  button.small{padding:3px 9px;font-size:12px}
+  button:hover{background:#f1f5f9}
+  button{transition:transform .06s,box-shadow .15s,background .15s}
+  button:active:not(:disabled){transform:scale(.96)}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button:disabled{opacity:.65;cursor:default}
+  button.busy{position:relative;cursor:progress}
+  button.busy::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #toasts{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+  .toast{pointer-events:auto;max-width:min(92vw,520px);padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;color:#fff;background:#0f172a;box-shadow:0 6px 20px rgba(15,23,42,.25);animation:tin .18s ease-out}
+  .toast.t-ok{background:#059669}.toast.t-err{background:#dc2626}.toast.t-info{background:#334155}
+  .toast.out{opacity:0;transform:translateY(-6px);transition:all .25s}
+  @keyframes tin{from{opacity:0;transform:translateY(-8px)}}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+  label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+  label.inline{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:13px}
+  input[type=text],input[type=password],input[type=number],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:#fff;font-family:inherit}
+  textarea{min-height:80px;font-family:ui-monospace,Menlo,monospace}
+  .logs{max-height:240px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px}
+  .log-line{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .tag{display:inline-block;padding:1px 6px;border-radius:4px;margin-right:6px;font-size:11px;font-weight:600;background:#334155;color:#e2e8f0}
+  .tag.upload{background:#065f46;color:#a7f3d0}
+  .tag.download{background:#1e3a8a;color:#bfdbfe}
+  .tag.move{background:#5b21b6;color:#ddd6fe}
+  .tag.placeholder{background:#155e75;color:#a5f3fc}
+  .tag.conflict{background:#92400e;color:#fde68a}
+  .tag.error{background:#991b1b;color:#fecaca}
+  .muted{color:var(--muted);font-size:12px}
+  .err{color:var(--danger);font-size:12px;margin-top:6px}
+  .acct{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;border:1px solid;margin-bottom:12px}
+  .acct .av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#fff;flex:none}
+  .acct .t{font-weight:700;font-size:14px}
+  .acct .s{font-size:12px;margin-top:2px;opacity:.85}
+  .acct.in{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}.acct.in .av{background:var(--accent)}
+  .acct.out{background:#f1f5f9;border-color:#cbd5e1;color:#475569}.acct.out .av{background:#94a3b8}
+  .acct.exp{background:#fef2f2;border-color:#fecaca;color:#991b1b}.acct.exp .av{background:var(--danger)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:currentColor}
+  .kv{display:grid;grid-template-columns:7rem 1fr;gap:6px 10px;font-size:13px;margin-bottom:10px}
+  .kv .k{color:var(--muted)}
+  .needs-login.locked{opacity:.45;pointer-events:none;filter:grayscale(.6)}
+  .tree{border:1px solid var(--border);border-radius:8px;padding:6px 10px;max-height:260px;overflow:auto;background:#fff}
+  .tnode{margin-left:18px}
+  .trow{display:flex;align-items:center;gap:6px;padding:2px 0}
+  .arrow{width:16px;cursor:pointer;color:var(--muted);user-select:none}
+  .cl{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);font-size:13px}
+</style>
+</head>
+<body>
+<div id="toasts"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><img class="logo" src="/logo.png" alt="Fasteda">Fasteda Drive 同步盘</div>
+    <span id="stateBadge" class="badge">加载中...</span>
+  </div>
+
+  <div class="card">
+    <div id="topAcct" class="acct out">
+      <div class="av" id="topAv">?</div>
+      <div style="flex:1;min-width:0">
+        <div class="t" id="topTitle">未登录</div>
+        <div class="s" id="topSub">请在下方“账号连接”中登录 Fasteda 账号后开始同步</div>
+      </div>
+      <button class="primary" id="topBtn" onclick="document.getElementById('acctCard').scrollIntoView({behavior:'smooth'})">去登录</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div>
+        <div id="accountLine" style="font-weight:600;display:none"></div>
+        <div id="dirLine" class="muted">本地目录: -</div>
+        <div id="curLine" class="muted"></div>
+      </div>
+      <div style="text-align:right">
+        <div id="lastSync" class="muted">上次同步: -</div>
+        <div id="watchLine" class="muted"></div>
+      </div>
+    </div>
+    <div class="grid needs-login">
+      <div class="stat"><div class="num" id="sFiles">0</div><div class="lbl">已同步文件</div></div>
+      <div class="stat"><div class="num" id="sCloud">0</div><div class="lbl">仅云端</div></div>
+      <div class="stat"><div class="num" id="sUp">0</div><div class="lbl">上传</div></div>
+      <div class="stat"><div class="num" id="sDown">0</div><div class="lbl">下载</div></div>
+      <div class="stat"><div class="num" id="sMove">0</div><div class="lbl">移动/重命名</div></div>
+      <div class="stat"><div class="num" id="sConf">0</div><div class="lbl">冲突副本</div></div>
+    </div>
+    <div id="errBox" class="err"></div>
+    <div class="btns">
+      <button class="primary needs-login" id="syncBtn" onclick="doSync(this)">立即同步</button>
+      <button class="needs-login" id="pauseBtn" onclick="doPause(this)">暂停同步</button>
+      <button onclick="doOpen(this,'/api/open-dir','已打开本地目录')">打开本地目录</button>
+      <button onclick="doOpen(this,'/api/open-web','已在浏览器中打开网页版云盘')">打开网页版云盘</button>
+    </div>
+  </div>
+
+  <div class="card" id="acctCard">
+    <h3 style="display:flex;align-items:center;justify-content:space-between">账号连接 <span id="acctBadge" class="badge unconfigured">未登录</span></h3>
+
+    <!-- logged-in view -->
+    <div id="viewIn" style="display:none">
+      <div class="acct in">
+        <div class="av" id="inAv">U</div>
+        <div style="flex:1;min-width:0">
+          <div class="t"><span class="dot"></span><span id="inEmail"></span></div>
+          <div class="s" id="inSub"></div>
+        </div>
+      </div>
+      <div class="kv">
+        <div class="k">服务器</div><div id="inServer"></div>
+        <div class="k">当前空间</div><div id="inWs"></div>
+        <div class="k">本地同步目录</div><div id="inDir" style="word-break:break-all"></div>
+      </div>
+      <div class="row" style="margin-bottom:0">
+        <div><label>切换空间</label><select id="wsSelect"></select></div>
+        <div><label>本地同步目录</label><input type="text" id="fDir" placeholder="/home/user/FastedaDrive"></div>
+      </div>
+      <div class="btns">
+        <button class="primary" onclick="saveWs(this)">切换空间 / 保存目录</button>
+        <button onclick="showSwitch()">切换账号…</button>
+        <button style="color:var(--danger)" onclick="doLogout(this)">退出登录</button>
+      </div>
+    </div>
+
+    <!-- login form (logged out, expired, or switching account) -->
+    <div id="viewOut" style="display:none">
+      <div id="expBanner" class="acct exp" style="display:none">
+        <div class="av">!</div>
+        <div style="flex:1"><div class="t">登录已过期</div><div class="s">服务器拒绝了已保存的凭据（密码已更改或账号被停用/会话到期），请重新登录。同步已暂停，本地文件不受影响。</div></div>
+      </div>
+      <div class="row">
+        <div><label>Fasteda 服务器地址</label><input type="text" id="fServer" placeholder="http://127.0.0.1:8080"></div>
+        <div><label>本地同步目录</label><input type="text" id="fDirOut" placeholder="/home/user/FastedaDrive"></div>
+      </div>
+      <div class="row">
+        <div><label>邮箱</label><input type="text" id="fEmail" placeholder="admin@fasteda.local"></div>
+        <div><label>密码</label><input type="password" id="fPass" placeholder="输入密码登录"></div>
+      </div>
+      <div id="tenantRow" style="display:none;margin-bottom:10px">
+        <label>该账号属于多个组织，请选择登录的组织</label>
+        <select id="fTenant"></select>
+      </div>
+      <div class="btns">
+        <button class="primary" onclick="doLogin(this)">登录并开始同步</button>
+        <button id="cancelSwitch" style="display:none" onclick="hideSwitch()">取消</button>
+      </div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--border)">
+        <label>或使用配对码免密登录（在网页右上角「同步客户端」里生成，30 分钟内有效，一次性）</label>
+        <div style="display:flex;gap:8px"><input type="text" id="fCode" placeholder="XXXX-XXXX-XXXX" style="flex:1;text-transform:uppercase" onkeydown="if(event.key==='Enter')doPair($('pairBtn'))"><button id="pairBtn" onclick="doPair(this)">配对登录</button></div>
+      </div>
+    </div>
+    <div id="loginMsg" class="muted" style="margin-top:8px"></div>
+    <div id="tokenMsg" class="muted" style="margin-top:4px"></div>
+  </div>
+
+  <div class="card">
+    <h3>同步选项</h3>
+    <div class="row3" style="grid-template-columns:repeat(4,1fr)">
+      <div><label>完整对账间隔（秒，本地变化与云端变化会即时触发）</label><input type="number" id="sInterval" min="5"></div>
+      <div><label>上传限速（KB/s，0=不限）</label><input type="number" id="sUp" min="0"></div>
+      <div><label>下载限速（KB/s，0=不限）</label><input type="number" id="sDown" min="0"></div>
+      <div><label>代理（留空=系统环境变量）</label><input type="text" id="sProxy" placeholder="http://proxy:3128"></div>
+    </div>
+    <div class="row">
+      <div>
+        <label class="inline"><input type="checkbox" id="sOnDemand"> 按需下载：云端新文件只显示占位文件，打开时才下载</label>
+        <div style="margin-top:6px"><label>仅对不小于 N MB 的文件使用占位（0=全部）</label><input type="number" id="sMin" min="0"></div>
+        <label class="inline" style="margin-top:8px"><input type="checkbox" id="sNotify"> 桌面通知</label>
+      </div>
+      <div><label>忽略规则（每行一个，如 *.log、build/、/docs/草稿*；也可使用同步目录下的 .fasteda-ignore）</label><textarea id="sIgnore"></textarea></div>
+    </div>
+    <div class="btns"><button class="primary" onclick="saveSettings(this)">保存选项</button><span id="setMsg" class="muted"></span></div>
+  </div>
+
+  <div class="card" id="about">
+    <h3 style="display:flex;align-items:center;justify-content:space-between">通用设置与关于 <span class="muted" id="abVer"></span></h3>
+    <div class="row">
+      <div>
+        <label class="inline"><input type="checkbox" id="abAuto" onchange="toggleAutostart(this)"> 开机自动启动（登录系统后在后台运行并同步）</label>
+        <div class="muted" style="margin-top:6px" id="abIntegration"></div>
+      </div>
+      <div class="kv" style="margin:0">
+        <div class="k">程序位置</div><div id="abExe" style="word-break:break-all"></div>
+        <div class="k">配置文件</div><div id="abCfg" style="word-break:break-all"></div>
+        <div class="k">系统</div><div id="abOs"></div>
+      </div>
+    </div>
+    <div class="btns">
+      <button onclick="checkUpdate(this)">检查更新</button>
+      <button class="primary" id="abUpdBtn" style="display:none" onclick="doUpdate(this)">下载并安装新版本</button>
+      <button id="abRestartBtn" style="display:none" onclick="doRestart(this)">立即重启客户端</button>
+      <button onclick="installIntegration(this)">安装桌面集成</button>
+      <button onclick="doOpen(this,'/api/open-config-dir','已打开配置目录')">打开配置目录</button>
+      <span id="abMsg" class="muted"></span>
+    </div>
+  </div>
+
+  <div class="card needs-login">
+    <h3>选择性同步（取消勾选的云端文件夹不会下载到本机，云端数据不受影响）</h3>
+    <div id="tree" class="tree muted">未登录或未加载</div>
+    <div class="btns"><button onclick="doReloadTree(this)">刷新云端文件夹</button><button class="primary" onclick="saveExcluded(this)">保存选择</button><span id="selMsg" class="muted"></span></div>
+  </div>
+
+  <div class="card needs-login">
+    <h3>仅云端文件（按需下载）</h3>
+    <div id="cloudList" class="muted">没有仅云端文件</div>
+    <div class="btns">
+      <input type="text" id="freePath" placeholder="释放本地空间: 输入相对路径（文件或文件夹），也可在文件管理器右键脚本中使用" style="flex:1">
+      <button onclick="freePath(this)">释放空间</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>实时同步动态</h3>
+    <div id="logs" class="logs">暂无同步记录</div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let firstLoad = true, wsList = [], excluded = new Set();
+const esc = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fmtSize(n){ if(n<1024) return n+' B'; if(n<1048576) return (n/1024).toFixed(1)+' KB'; if(n<1073741824) return (n/1048576).toFixed(1)+' MB'; return (n/1073741824).toFixed(2)+' GB'; }
+function toast(msg, kind){
+  const el = document.createElement('div'); el.className = 'toast t-' + (kind || 'info'); el.textContent = msg;
+  $('toasts').appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 300); }, kind === 'err' ? 5000 : 2600);
+}
+// 点击反馈：按钮进入「处理中」状态（转圈 + 禁用），完成后恢复。
+async function busy(btn, label, fn){
+  if (btn && btn.disabled) return;
+  const old = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.classList.add('busy'); if (label) btn.textContent = label; }
+  try { return await fn(); }
+  finally { if (btn) { btn.disabled = false; btn.classList.remove('busy'); if (!label || btn.textContent === label) btn.textContent = old; } }
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function post(url, body){
+  const r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json','X-Fasteda':'1'}, body: JSON.stringify(body||{})});
+  let d = {}; try { d = await r.json(); } catch(e) {}
+  return {ok:r.ok, status:r.status, data:d};
+}
+let wasLoggedIn = null, switching = false, lastAuthKey = '';
+function hostOf(u){ try { return new URL(u).host; } catch(e) { return u || ''; } }
+function renderAuth(st) {
+  const inn = !!st.logged_in, exp = inn && !!st.auth_expired;
+  const key = [inn, exp, st.user_email, st.server_url, st.workspace_name, st.local_dir].join('|');
+  // top banner
+  const top = $('topAcct'); top.className = 'acct ' + (exp ? 'exp' : inn ? 'in' : 'out');
+  $('topAv').textContent = inn ? ((st.user_email||'?')[0] || '?').toUpperCase() : '?';
+  if (exp) {
+    $('topTitle').textContent = '登录已过期 · ' + st.user_email;
+    $('topSub').textContent = '服务器拒绝了已保存的凭据，同步已停止，请重新登录';
+    $('topBtn').style.display = ''; $('topBtn').textContent = '重新登录';
+  } else if (inn) {
+    $('topTitle').innerHTML = '<span class="dot"></span>已登录 · ' + esc(st.user_email);
+    $('topSub').textContent = hostOf(st.server_url) + ' · ' + (st.workspace_name || '个人空间');
+    $('topBtn').style.display = 'none';
+  } else {
+    $('topTitle').textContent = '未登录';
+    $('topSub').textContent = '请登录 Fasteda 账号后开始同步（本地文件不会被删除）';
+    $('topBtn').style.display = ''; $('topBtn').textContent = '去登录';
+  }
+  // account card
+  const ab = $('acctBadge');
+  ab.className = 'badge ' + (exp ? 'error' : inn ? '' : 'unconfigured');
+  ab.textContent = exp ? '登录已过期' : inn ? '已登录' : '未登录';
+  const showIn = inn && !exp && !switching;
+  $('viewIn').style.display = showIn ? '' : 'none';
+  $('viewOut').style.display = showIn ? 'none' : '';
+  $('expBanner').style.display = exp ? '' : 'none';
+  $('cancelSwitch').style.display = (switching && inn && !exp) ? '' : 'none';
+  if (showIn) {
+    $('inAv').textContent = ((st.user_email||'?')[0] || '?').toUpperCase();
+    $('inEmail').textContent = st.user_email || '';
+    $('inSub').textContent = '已登录 · 凭据有效';
+    $('inServer').textContent = st.server_url || '';
+    $('inWs').textContent = st.workspace_name || '个人空间';
+    $('inDir').textContent = st.local_dir || '-';
+  }
+  // features that need an account are greyed out and disabled while logged out / expired
+  document.querySelectorAll('.needs-login').forEach(el => el.classList.toggle('locked', !(inn && !exp)));
+  // refill the workspace list when the login state changed
+  if (key !== lastAuthKey) {
+    const was = lastAuthKey; lastAuthKey = key;
+    if (was && inn && !exp) { loadWorkspaces(st.workspace_id); loadTree(); }
+  }
+}
+function showSwitch(){ switching = true; $('fPass').value = ''; $('fEmail').focus(); refresh(); }
+function hideSwitch(){ switching = false; $('tenantRow').style.display = 'none'; refresh(); }
+async function refresh() {
+  try {
+    const st = await (await fetch('/api/status')).json();
+    const map = {idle:'已同步',syncing:'同步中...',paused:'已暂停',unconfigured:'未登录',error:'同步异常'};
+    let vis = st.state, txt = map[st.state] || st.state;
+    if (!st.logged_in) { vis = 'unconfigured'; txt = '未登录'; }
+    else if (st.auth_expired) { vis = 'error'; txt = '登录已过期'; }
+    $('stateBadge').textContent = txt;
+    $('stateBadge').className = 'badge ' + vis;
+    renderAuth(st);
+    $('dirLine').textContent = '本地目录: ' + (st.local_dir || '-');
+    $('curLine').textContent = st.current ? ('正在传输: ' + st.current) : '';
+    $('lastSync').textContent = '上次同步: ' + (st.last_sync_at || '-');
+    $('watchLine').textContent = st.watching ? '实时监听本地变化: 开' : '实时监听本地变化: 关（定时扫描）';
+    $('sFiles').textContent = st.synced_files; $('sCloud').textContent = st.cloud_only;
+    $('sUp').textContent = st.uploaded; $('sDown').textContent = st.downloaded;
+    $('sMove').textContent = st.moved; $('sConf').textContent = st.conflicts;
+    $('errBox').textContent = st.last_error || '';
+    $('pauseBtn').textContent = st.paused ? '恢复同步' : '暂停同步';
+    wasLoggedIn = st.logged_in;
+    $('tokenMsg').textContent = !st.logged_in ? '' : st.token_storage === 'keyring' ? '登录凭据已保存在系统钥匙串，未写入配置文件。' : (st.token_storage === 'file' ? '提示: 系统钥匙串不可用，凭据保存在 0600 权限的配置文件中。' : '');
+    if (firstLoad) {
+      firstLoad = false;
+      $('fServer').value = st.server_url || 'http://127.0.0.1:8080';
+      $('fDir').value = st.local_dir || ''; $('fDirOut').value = st.local_dir || '';
+      $('fEmail').value = st.user_email || '';
+      if (st.logged_in) loadWorkspaces(st.workspace_id);
+      loadSettings(); if (st.logged_in) loadTree();
+    }
+    if (st.logs && st.logs.length) {
+      $('logs').innerHTML = st.logs.map(l => '<div class="log-line"><span class="muted">'+l.time+'</span> <span class="tag '+l.action+'">'+l.action+'</span>'+(l.path ? '<b>'+esc(l.path)+'</b> · ' : '')+esc(l.message)+'</div>').join('');
+    }
+    if (st.cloud_only !== window._lastCloud) { window._lastCloud = st.cloud_only; loadCloud(); }
+  } catch (e) {}
+}
+async function loadWorkspaces(curId) {
+  const r = await fetch('/api/workspaces'); if (!r.ok) return;
+  wsList = (await r.json()).workspaces || [];
+  $('wsSelect').innerHTML = wsList.map(w => '<option value="'+w.id+'"'+(w.id===curId?' selected':'')+'>'+esc(w.name)+'</option>').join('');
+}
+async function loadSettings(){
+  const s = await (await fetch('/api/settings')).json();
+  $('sInterval').value = s.interval_sec; $('sUp').value = s.upload_kbps || 0; $('sDown').value = s.download_kbps || 0; $('sProxy').value = s.proxy || '';
+  $('sOnDemand').checked = !!s.on_demand; $('sMin').value = s.on_demand_min_mb || 0; $('sNotify').checked = !!s.notify;
+  $('sIgnore').value = (s.ignore_patterns || []).join('\n');
+  excluded = new Set(s.excluded_paths || []);
+}
+async function saveSettings(btn){ await busy(btn, '保存中…', async () => {
+  const r = await post('/api/settings', {
+    interval_sec: +$('sInterval').value, upload_kbps: +$('sUp').value, download_kbps: +$('sDown').value, proxy: $('sProxy').value,
+    on_demand: $('sOnDemand').checked, on_demand_min_mb: +$('sMin').value, notify: $('sNotify').checked,
+    ignore_patterns: $('sIgnore').value.split('\n')
+  });
+  $('setMsg').textContent = r.ok ? '已保存' : ('保存失败: ' + (r.data.error || r.status));
+  toast(r.ok ? '同步选项已保存' : ('保存失败: ' + (r.data.error || r.status)), r.ok ? 'ok' : 'err');
+}); }
+function isExcluded(p){ for (const x of excluded) { if (p === x || p.startsWith(x + '/')) return true; } return false; }
+async function loadTree(parent, path, host){
+  const q = parent ? ('?parent='+encodeURIComponent(parent)+'&path='+encodeURIComponent(path)) : '';
+  const r = await fetch('/api/remote-tree'+q); if (!r.ok) { if(!host) $('tree').textContent='加载失败'; return; }
+  const d = await r.json();
+  const box = host || $('tree'); box.innerHTML = '';
+  box.classList.remove('muted');
+  if (!d.folders.length) { box.innerHTML = '<span class="muted">没有子文件夹</span>'; return; }
+  for (const f of d.folders) {
+    const node = document.createElement('div'); node.className = host ? 'tnode' : '';
+    const row = document.createElement('div'); row.className = 'trow';
+    const ar = document.createElement('span'); ar.className = 'arrow'; ar.textContent = '▸';
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !isExcluded(f.path);
+    const parentEx = [...excluded].some(x => f.path.startsWith(x + '/'));
+    cb.disabled = parentEx;
+    cb.onchange = () => { if (cb.checked) excluded.delete(f.path); else excluded.add(f.path); renderChildDisabled(node, !cb.checked); };
+    const nm = document.createElement('span'); nm.textContent = f.name;
+    row.append(ar, cb, nm); node.append(row);
+    const kids = document.createElement('div'); node.append(kids);
+    let open = false;
+    ar.onclick = async () => { open = !open; ar.textContent = open ? '▾' : '▸'; if (open) await loadTree(f.id, f.path, kids); else kids.innerHTML = ''; };
+    box.append(node);
+  }
+}
+function renderChildDisabled(node, dis){ node.querySelectorAll('.tnode input[type=checkbox]').forEach(c => { c.disabled = dis; if (dis) c.checked = false; }); }
+async function saveExcluded(btn){ await busy(btn, '保存中…', async () => {
+  const r = await post('/api/settings', {excluded_paths: [...excluded]});
+  $('selMsg').textContent = r.ok ? '已保存，将在下次同步移除本机副本（有未同步修改的会保留）' : '保存失败';
+  toast(r.ok ? '选择性同步已保存，下次同步生效' : '保存失败', r.ok ? 'ok' : 'err');
+}); }
+async function loadCloud(){
+  const d = await (await fetch('/api/placeholders')).json();
+  if (!d.items.length) { $('cloudList').innerHTML = '<span class="muted">没有仅云端文件</span>'; return; }
+  $('cloudList').innerHTML = d.items.slice(0,200).map(it => '<div class="cl"><span>'+esc(it.path)+' <span class="muted">'+fmtSize(it.size)+'</span></span><span><button class="small" data-p="'+esc(it.path)+'" data-o="web">在网页端打开</button> <button class="small" data-p="'+esc(it.path)+'" data-o="local">本地打开</button></span></div>').join('');
+  $('cloudList').querySelectorAll('button').forEach(b => b.onclick = async () => {
+    b.disabled = true; b.textContent = '打开中...';
+    const web = b.dataset.o === 'web';
+    const r = web ? await post('/api/open', {path: b.dataset.p}) : await post('/api/hydrate', {path: b.dataset.p, open: true});
+    const okMsg = web ? '已在网页端打开' : ('已用 ' + (r.data.app || '本机软件') + ' 打开');
+    toast(r.ok ? okMsg : (r.data.error || '无法打开'), r.ok ? 'ok' : 'err'); refresh(); loadCloud();
+  });
+}
+async function freePath(btn){
+  const p = $('freePath').value.trim(); if (!p) { toast('请先输入要释放的相对路径', 'err'); return; }
+  await busy(btn, '释放中…', async () => {
+    const r = await post('/api/free', {path: p});
+    toast(r.ok ? ('已释放 ' + r.data.count + ' 个文件的本地空间') : (r.data.error || '释放失败'), r.ok ? 'ok' : 'err'); refresh(); loadCloud();
+  });
+}
+async function doOpen(btn, url, okMsg){
+  await busy(btn, '打开中…', async () => {
+    const r = await post(url);
+    toast(r.ok ? okMsg : ('打开失败: ' + (r.data.error || r.status)), r.ok ? 'ok' : 'err');
+    await sleep(500);
+  });
+}
+async function doSync(btn){
+  await busy(btn, '同步中…', async () => {
+    const before = await (await fetch('/api/status')).json();
+    if (before.paused) { toast('同步已暂停，请先点「恢复同步」', 'err'); return; }
+    const r = await post('/api/sync');
+    if (!r.ok) { toast('触发同步失败: ' + (r.data.error || r.status), 'err'); return; }
+    toast('已开始同步…', 'info');
+    let st = before, seen = false;
+    for (let i = 0; i < 240; i++) {            // 最多等待 ~2 分钟
+      await sleep(500);
+      st = await (await fetch('/api/status')).json();
+      if (st.state === 'syncing') seen = true;
+      else if (seen || i >= 3) break;          // 已经跑完，或很快完成（没来得及观察到 syncing）
+    }
+    refresh();
+    if (st.state === 'syncing') { toast('同步仍在进行，可在下方「实时同步动态」查看进度', 'info'); return; }
+    if (st.auth_expired) { toast('登录已过期，请重新登录', 'err'); return; }
+    if (st.last_error) { toast('同步失败: ' + st.last_error, 'err'); return; }
+    const up = st.uploaded - before.uploaded, down = st.downloaded - before.downloaded, mv = st.moved - before.moved, cf = st.conflicts - before.conflicts;
+    const parts = [];
+    if (up > 0) parts.push('上传 ' + up); if (down > 0) parts.push('下载 ' + down);
+    if (mv > 0) parts.push('移动/重命名 ' + mv); if (cf > 0) parts.push('冲突副本 ' + cf);
+    toast('同步完成：' + (parts.length ? parts.join('，') : '已是最新，没有变化'), 'ok');
+  });
+}
+async function doPause(btn){
+  await busy(btn, '处理中…', async () => {
+    const r = await post('/api/pause');
+    if (!r.ok) { toast('操作失败: ' + (r.data.error || r.status), 'err'); return; }
+    toast(r.data.paused ? '已暂停同步（本地与云端的变化暂不传输）' : '已恢复同步，正在对账…', r.data.paused ? 'info' : 'ok');
+    await refresh();
+  });
+}
+async function doReloadTree(btn){
+  await busy(btn, '刷新中…', async () => { await loadTree(); toast('云端文件夹已刷新', 'ok'); });
+}
+async function doLogout(btn){
+  if (!confirm('退出登录并清除保存的凭据？本地文件会保留。')) return;
+  await busy(btn, '退出中…', async () => {
+    const r = await post('/api/logout');
+    switching = false; $('loginMsg').textContent = '已退出登录'; $('fPass').value = '';
+    toast(r.ok ? '已退出登录，本地文件保留' : '退出失败', r.ok ? 'ok' : 'err');
+    await refresh();
+  });
+}
+async function doLogin(btn){
+  await busy(btn, '登录中…', async () => {
+    const msg = $('loginMsg'); msg.textContent = '正在登录...';
+    const body = {server_url: $('fServer').value, email: $('fEmail').value, password: $('fPass').value, local_dir: $('fDirOut').value};
+    if ($('tenantRow').style.display !== 'none') body.tenant_id = $('fTenant').value;
+    const r = await post('/api/login', body);
+    if (r.status === 409 && r.data.code === 'tenant_required') {
+      $('fTenant').innerHTML = (r.data.tenants||[]).map(t => '<option value="'+t.id+'">'+esc(t.name)+' ('+t.id.slice(0,8)+')</option>').join('');
+      $('tenantRow').style.display = 'block';
+      msg.textContent = '请选择组织后再次点击登录'; toast('请选择组织后再次点击登录', 'info'); return;
+    }
+    if (!r.ok) { const m = '登录失败: ' + (r.data.error || r.status); msg.textContent = m; toast(m, 'err'); return; }
+    $('tenantRow').style.display = 'none';
+    msg.textContent = '登录成功，已启动双向同步！' + (r.data.backup_dir ? ' 原目录内容已备份到 ' + r.data.backup_dir : '');
+    toast('登录成功，已启动双向同步', 'ok');
+    $('fPass').value = ''; switching = false;
+    loadWorkspaces(r.data.status && r.data.status.workspace_id); loadSettings(); loadTree(); refresh();
+  });
+}
+async function saveWs(btn){
+  await busy(btn, '保存中…', async () => {
+    const w = wsList.find(x => x.id === $('wsSelect').value);
+    const r = await post('/api/config', {workspace_id: w?w.id:'', workspace_name: w?w.name:'', root_id: w?w.root_id:'', local_dir: $('fDir').value});
+    const m = r.ok ? ('设置已保存并触发同步' + (r.data.backup_dir ? '；原目录内容已备份到 ' + r.data.backup_dir : '')) : ('保存失败: ' + (r.data.error||r.status));
+    $('loginMsg').textContent = m; toast(m, r.ok ? 'ok' : 'err');
+    loadSettings(); loadTree(); refresh();
+  });
+}
+async function doPair(btn){
+  const code = $('fCode').value.trim(); if (!code) { toast('请输入配对码', 'err'); return; }
+  await busy(btn, '配对中…', async () => {
+    const r = await post('/api/pair', {server_url: $('fServer').value, code, local_dir: $('fDirOut').value});
+    if (!r.ok) { const m = '配对失败: ' + (r.data.error || r.status); $('loginMsg').textContent = m; toast(m, 'err'); return; }
+    $('fCode').value = ''; switching = false;
+    $('loginMsg').textContent = '配对成功，已启动双向同步！' + (r.data.backup_dir ? ' 原目录内容已备份到 ' + r.data.backup_dir : '');
+    toast('配对成功，已自动登录并开始同步', 'ok');
+    loadWorkspaces(r.data.status && r.data.status.workspace_id); loadSettings(); loadTree(); refresh();
+  });
+}
+async function loadAbout(){
+  try {
+    const a = await (await fetch('/api/about')).json();
+    $('abVer').textContent = 'v' + a.version;
+    $('abAuto').checked = !!a.autostart;
+    $('abExe').textContent = a.exe; $('abCfg').textContent = a.config_path; $('abOs').textContent = a.os + ' / ' + a.arch;
+    $('abIntegration').textContent = a.url_scheme ? '✓ 已注册 fasteda:// 链接：网页点击「连接客户端」可自动登录' : '未安装桌面集成：点「安装桌面集成」后，网页上的「连接客户端」按钮可直接唤起本程序';
+  } catch(e) {}
+}
+async function toggleAutostart(cb){
+  const want = cb.checked; cb.disabled = true;
+  const r = await post('/api/autostart', {enabled: want});
+  cb.disabled = false;
+  if (!r.ok) { cb.checked = !want; toast('设置失败: ' + (r.data.error || r.status), 'err'); return; }
+  cb.checked = !!r.data.autostart;
+  toast(r.data.autostart ? '已开启开机自动启动' : '已关闭开机自动启动', 'ok');
+}
+async function checkUpdate(btn){
+  await busy(btn, '检查中…', async () => {
+    const r = await fetch('/api/update-check'); const d = await r.json();
+    if (!r.ok) { $('abMsg').textContent = '检查失败: ' + (d.error || r.status); toast($('abMsg').textContent, 'err'); return; }
+    $('abUpdBtn').style.display = (d.newer && d.available) ? '' : 'none';
+    $('abMsg').textContent = d.newer ? ('发现新版本 v' + d.latest + '（当前 v' + d.current + '）' + (d.available ? '' : '，但服务器上没有适合本平台的安装包')) : ('已是最新版本 v' + d.current);
+    toast($('abMsg').textContent, d.newer ? 'info' : 'ok');
+  });
+}
+async function doUpdate(btn){
+  await busy(btn, '下载中…', async () => {
+    const r = await post('/api/update');
+    if (!r.ok) { toast('更新失败: ' + (r.data.error || r.status), 'err'); $('abMsg').textContent = '更新失败: ' + (r.data.error || r.status); return; }
+    $('abUpdBtn').style.display = 'none'; $('abRestartBtn').style.display = '';
+    $('abMsg').textContent = '已安装 v' + r.data.version + '，重启后生效';
+    toast('已安装 v' + r.data.version + '，点「立即重启客户端」生效', 'ok');
+  });
+}
+async function doRestart(btn){
+  await busy(btn, '重启中…', async () => {
+    await post('/api/restart'); toast('正在重启…页面将在几秒后恢复', 'info');
+    for (let i = 0; i < 40; i++) { await sleep(500); try { const r = await fetch('/api/about'); if (r.ok && i > 2) { location.reload(); return; } } catch(e) {} }
+  });
+}
+async function installIntegration(btn){
+  await busy(btn, '安装中…', async () => {
+    const r = await post('/api/desktop-integration');
+    toast(r.ok ? ('已安装：' + (r.data.done || []).length + ' 项桌面集成') : ('安装失败: ' + (r.data.error || r.status)), r.ok ? 'ok' : 'err');
+    loadAbout();
+  });
+}
+refresh();
+loadAbout();
+if (location.hash === '#about') setTimeout(() => { $('about').scrollIntoView({behavior:'smooth'}); checkUpdate(null); }, 400);
+setInterval(refresh, 2000);
+</script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="/brand/mark.png">
+<title>Fasteda Drive · 在线编辑</title>
+<style>
+  :root{--brand:#0b6b52;--line:#d7e0da;--ink:#12201a;--muted:#6b7c72}
+  html,body{height:100%;margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f3f6f4;overflow:hidden}
+  #bar{height:42px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 12px;background:#fff;border-bottom:1px solid var(--line)}
+  #bar .brand{display:inline-flex;align-items:center;gap:7px;font-weight:650;color:var(--brand);white-space:nowrap}
+  #title{font-size:14px;font-weight:600;max-width:36vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #status{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  #status.warn{color:#b45309}#status.err{color:#b91c1c}#status.ok{color:var(--brand)}
+  .sp{flex:1}
+  .btn{font:inherit;font-size:13px;border:1px solid #b7c6bc;background:#fff;color:inherit;border-radius:7px;padding:5px 12px;cursor:pointer;text-decoration:none;line-height:1.3}
+  .btn:hover{background:#f1f6f3}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.primary:hover{background:#095b45}
+  .btn[disabled]{opacity:.5;cursor:default}
+  #stage{position:absolute;left:0;right:0;top:42px;bottom:0;background:#fff}
+  #stage iframe{width:100%;height:100%;border:0;display:block}
+  #boot{position:absolute;inset:42px 0 0 0;background:#f3f6f4;display:flex;align-items:center;justify-content:center;z-index:5}
+  #boot .card{width:min(440px,86vw);background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 28px;box-shadow:0 8px 28px rgba(18,32,26,.07)}
+  #boot h2{margin:0 0 6px;font-size:16px}
+  #bootMsg{font-size:13px;color:var(--muted);min-height:18px}
+  .track{height:6px;background:#e4ece7;border-radius:4px;margin-top:14px;overflow:hidden}
+  .track i{display:block;height:100%;width:0;background:var(--brand);transition:width .25s}
+  #fatal{display:none;line-height:1.6;font-size:14px}
+  #fatal .acts{margin-top:14px;display:flex;gap:8px}
+  #peers{display:none;align-items:center;gap:0;margin-left:6px}
+  .peer{position:relative;width:26px;height:26px;border-radius:50%;margin-left:-6px;border:2px solid #fff;box-sizing:border-box;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:default;user-select:none;box-shadow:0 0 0 1px rgba(18,32,26,.12)}
+  .peer:first-child{margin-left:0}
+  .peer.editing{box-shadow:0 0 0 2px #16a34a}
+  .peer.editing::after{content:"";position:absolute;right:-3px;bottom:-3px;width:9px;height:9px;border-radius:50%;background:#16a34a;border:2px solid #fff;animation:pp 1.6s infinite}
+  .peer.more{background:#e4ece7;color:var(--muted);font-weight:500}
+  @keyframes pp{50%{transform:scale(.7)}}
+  #peerText{font-size:12.5px;color:var(--muted);white-space:nowrap;margin-left:8px}
+  #stale{display:none;font-size:12.5px;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:6px;padding:2px 8px;white-space:nowrap}
+  #stale a{color:#92400e;font-weight:600;cursor:pointer;margin-left:6px}
+  #legacy{display:none;font-size:12.5px;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:6px;padding:2px 8px}
+</style>
+</head>
+<body>
+<div id="bar">
+  <span class="brand"><img src="/brand/mark.png" alt="" width="22" height="22">Fasteda Drive</span>
+  <span id="title">加载中…</span>
+  <span id="legacy"></span>
+  <span id="peers" aria-label="正在查看此文档的人"></span><span id="peerText"></span>
+  <span id="stale"></span>
+  <span class="sp"></span>
+  <span id="status"></span>
+  <a class="btn" id="dl" style="display:none" title="下载当前保存的版本">下载</a>
+  <button class="btn primary" id="saveBtn" type="button" style="display:none">保存</button>
+  <button class="btn" id="closeBtn" type="button">关闭</button>
+</div>
+<div id="stage"><div id="editor"></div></div>
+<div id="boot"><div class="card">
+  <div id="loading"><h2>正在打开文档…</h2><div id="bootMsg">准备中</div><div class="track"><i id="bootBar"></i></div></div>
+  <div id="fatal"><h2 style="margin-top:0">无法打开此文档</h2><div id="fatalMsg"></div><div class="acts" id="fatalActs"></div></div>
+</div></div>
+
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const nodeIdFromUrl = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || '');
+let nodeId = nodeIdFromUrl;
+const shareTok = (function(){
+  const q = new URLSearchParams(location.search).get('share_token');
+  if(q) return q;
+  const h = (location.hash || '').replace(/^#/, '');
+  return new URLSearchParams(h).get('share_token') || '';
+})();
+function authHeaders(extra){
+  const h = Object.assign({}, extra || {});
+  if(shareTok) h['Authorization'] = 'Bearer ' + shareTok;
+  return h;
+}
+let S = null, RT = '/office-runtime';
+let ext = '', saveExt = '', baseRev = '', canEdit = false;
+let docEditor = null, ready = false;
+let dirty = false, saving = false, savePending = false, forceNext = false;
+let lastSaved = null, lastBinSig = '', userEdited = false, lastError = '';
+const media = {}; // media/<name> -> blob URL (图片)
+
+/* ---------- UI helpers ---------- */
+function setStatus(text, cls){ const el=$('status'); el.textContent=text||''; el.className=cls||''; }
+function progress(pct, msg){ $('bootBar').style.width=pct+'%'; if(msg) $('bootMsg').textContent=msg; }
+function fatal(msg, withDownload){
+  $('loading').style.display='none'; $('fatal').style.display='block'; $('boot').style.display='flex';
+  $('fatalMsg').textContent = msg;
+  const a=$('fatalActs'); a.innerHTML='';
+  if(withDownload && S && S.download_url){ const d=document.createElement('a'); d.className='btn primary'; d.href=S.download_url; d.textContent='下载原文件'; a.appendChild(d); }
+  const b=document.createElement('a'); b.className='btn'; b.href='/'; b.textContent='返回空间'; a.appendChild(b);
+}
+function hhmmss(d){ const p=n=>String(n).padStart(2,'0'); return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds()); }
+function refreshStatus(){
+  if(!canEdit){ setStatus('只读','warn'); return; }
+  if(saving){ setStatus('保存中…',''); return; }
+  if(lastError){ setStatus(lastError,'err'); return; }
+  if(dirty){ setStatus('有未保存的修改','warn'); return; }
+  setStatus(lastSaved ? ('已保存 '+hhmmss(lastSaved)) : '已就绪', lastSaved?'ok':'');
+}
+$('closeBtn').onclick = () => { if(dirty && !confirm('有未保存的修改，确定关闭？')) return; window.close(); setTimeout(()=>{ location.href='/'; }, 200); };
+window.addEventListener('beforeunload', e => { if(dirty){ e.preventDefault(); e.returnValue=''; } });
+
+/* ---------- 脚本加载 ---------- */
+function loadScript(src){
+  return new Promise((ok, bad) => {
+    const s=document.createElement('script'); s.src=src; s.async=true;
+    s.onload=ok; s.onerror=()=>bad(new Error('资源加载失败：'+src));
+    document.head.appendChild(s);
+  });
+}
+function withTimeout(p, ms, msg){
+  return Promise.race([p, new Promise((_, bad) => setTimeout(() => bad(new Error(msg)), ms))]);
+}
+
+/* ---------- x2t (WebAssembly) 转换引擎 ---------- */
+let x2tReady = null;
+function initX2T(){
+  if(x2tReady) return x2tReady;
+  x2tReady = new Promise((ok, bad) => {
+    window.Module = {
+      locateFile: p => RT + '/wasm/x2t/' + p,
+      print(){}, printErr(){},
+      onAbort: w => bad(new Error('转换引擎异常退出：' + w)),
+      onRuntimeInitialized(){
+        try{ ['/working','/working/media','/working/fonts','/working/themes'].forEach(d => { try{ window.Module.FS.mkdir(d); }catch(e){} }); ok(window.Module); }
+        catch(e){ bad(e); }
+      }
+    };
+    loadScript(RT + '/wasm/x2t/x2t.js').catch(bad);
+  });
+  return x2tReady;
+}
+function runX2T(from, to){
+  const M = window.Module;
+  const xml = '<?xml version="1.0" encoding="utf-8"?><TaskQueueDataConvert xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">'
+    + '<m_sFileFrom>'+from+'</m_sFileFrom><m_sThemeDir>/working/themes</m_sThemeDir><m_sFileTo>'+to+'</m_sFileTo><m_bIsNoBase64>false</m_bIsNoBase64></TaskQueueDataConvert>';
+  M.FS.writeFile('/working/params.xml', xml);
+  let rc;
+  try{ rc = M.ccall('main1', 'number', ['string'], ['/working/params.xml']); }
+  catch(e){ throw new Error('转换引擎异常：' + (e && e.message || e)); }
+  if(rc !== 0) throw new Error('文档转换失败（错误码 '+rc+'），文件可能已损坏或格式不受支持');
+}
+function openWithX2T(bytes){
+  const M = window.Module, inp = '/working/doc.' + ext;
+  M.FS.writeFile(inp, new Uint8Array(bytes));
+  runX2T(inp, inp + '.bin');
+  const bin = M.FS.readFile(inp + '.bin');
+  try{
+    M.FS.readdir('/working/media/').filter(n => n!=='.' && n!=='..').forEach(n => {
+      try{ media['media/'+n] = URL.createObjectURL(new Blob([M.FS.readFile('/working/media/'+n, {encoding:'binary'})])); }catch(e){}
+    });
+  }catch(e){}
+  return bin;
+}
+function exportWithX2T(bin, outExt){
+  const M = window.Module, out = '/working/save.' + outExt;
+  M.FS.writeFile('/working/save.bin', bin);
+  try{ M.FS.unlink(out); }catch(e){}
+  runX2T('/working/save.bin', out);
+  return M.FS.readFile(out);
+}
+function toU8(x){ return typeof x === 'string' ? new TextEncoder().encode(x) : (x instanceof Uint8Array ? x : new Uint8Array(x)); }
+async function sig(bin){
+  const u8 = toU8(bin);
+  try{ const h = await crypto.subtle.digest('SHA-256', u8); return Array.from(new Uint8Array(h)).slice(0,12).map(b=>b.toString(16).padStart(2,'0')).join('') + ':' + u8.length; }
+  catch(e){ return String(u8.length) + ':' + Math.random(); }
+}
+
+/* ---------- 保存 ---------- */
+function editorWin(){ const f=document.querySelector('#stage iframe'); return f && f.contentWindow; }
+function triggerSave(){
+  if(!canEdit || !ready) return false;
+  try{
+    const w = editorWin();
+    const api = w && ((w.Asc && w.Asc.editor) || w.editor);
+    if(api && typeof api.asc_Save === 'function'){ api.asc_Save(false, true); return true; }
+  }catch(e){}
+  return false;
+}
+function replyEditor(err){
+  try{ docEditor.sendCommand({command:'asc_onSaveCallback', data:{err_code: err ? 1 : 0}}); }catch(e){}
+}
+async function putContent(bytes, query){
+  let r;
+  try{
+    r = await fetch(S.wasm.save_url + query, {method:'PUT', credentials:'same-origin', headers:authHeaders({'Content-Type':'application/octet-stream'}), body: bytes});
+  }catch(e){
+    const m = String(e && e.message || e);
+    throw new Error(/failed to fetch|networkerror|load failed/i.test(m)
+      ? '无法连接服务器（页面可能已过期或服务已重启，请关闭后从文件列表重新打开）'
+      : m);
+  }
+  let j = {}; try{ j = await r.json(); }catch(e){}
+  return {status:r.status, ok:r.ok, body:j};
+}
+async function doSave(binU8){ // 编辑器内部格式（文本 "DOCY;v5;…" 或字节）
+  if(saving){ savePending = true; replyEditor(false); return; }
+  saving = true; lastError = ''; refreshStatus();
+  let failed = false;
+  try{
+    const s = await sig(binU8);
+    if(!forceNext && s === lastBinSig && !userEdited){ dirty = false; return; } // 无变化，不产生新版本
+    const outExt = saveExt || ext;
+    const bytes = exportWithX2T(binU8, outExt);
+    const asNew = !!(S.wasm.save_as && !S.wasm.converted);
+    let q = '?base=' + encodeURIComponent(baseRev) + (forceNext ? '&force=1' : '') + (asNew ? '&as=' + S.wasm.save_as : '');
+    let res = await putContent(bytes, q);
+    if(res.status === 409){
+      if(confirm('这份文档在你编辑期间已被其他人更新。\n\n确定：用你当前的版本覆盖\n取消：保留你的修改在页面中，稍后自行处理（可先复制内容）')){
+        forceNext = true; q += '&force=1'; res = await putContent(bytes, q); forceNext = false;
+      } else { failed = true; lastError = '保存已取消（存在冲突）'; return; }
+    }
+    if(!res.ok){
+      failed = true;
+      const msg = res.status===403 ? '没有保存权限或空间配额不足' : (res.body && (res.body.message || res.body.error)) || ('HTTP '+res.status);
+      lastError = '保存失败：'+msg; return;
+    }
+    baseRev = res.body.revision_id || baseRev;
+    lastBinSig = s; userEdited = false; dirty = false; lastSaved = new Date();
+    if(res.body.converted){ // 旧格式另存为新文件：后续保存都写入新文件
+      S.wasm.converted = true; nodeId = res.body.id; S.wasm.save_url = '/api/v1/nodes/' + nodeId + '/office/content';
+      S.wasm.save_as = ''; saveExt = ''; ext = (res.body.name.split('.').pop() || ext).toLowerCase();
+      $('title').textContent = res.body.name; document.title = res.body.name + ' · Fasteda Drive';
+      $('legacy').style.display = 'none';
+      try{ history.replaceState(null, '', '/office-wasm/' + nodeId); }catch(e){}
+      lastSaved = new Date(); return;
+    }
+  }catch(e){
+    failed = true; console.error(e); lastError = '保存失败：' + (e.message || e);
+  }finally{
+    saving = false; replyEditor(failed);
+    refreshStatus();
+    if(savePending){ savePending = false; setTimeout(triggerSave, 50); }
+  }
+}
+function onSave(evt){
+  try{
+    const bin = evt && evt.data && evt.data.data && evt.data.data.data;
+    if(!bin){ replyEditor(false); return; }
+    doSave(bin);
+  }catch(e){ console.error(e); replyEditor(true); lastError = '保存失败：'+(e.message||e); refreshStatus(); }
+}
+$('saveBtn').onclick = () => {
+  if(!triggerSave()){ setStatus('编辑器尚未就绪','warn'); return; }
+  setStatus('保存中…','');
+  setTimeout(() => { if(!saving) refreshStatus(); }, 1500); // 没有改动时编辑器不会触发保存事件
+};
+window.addEventListener('keydown', e => {
+  if((e.ctrlKey||e.metaKey) && (e.key==='s'||e.key==='S')){ e.preventDefault(); triggerSave(); }
+});
+setInterval(() => { if(canEdit && ready && dirty && !saving) triggerSave(); }, 45000); // 自动保存
+
+/* ---------- 在场：谁也打开了这份文档 ---------- */
+const clientId = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g,'');
+const PEER_COLORS = ['#0b6b52','#2563eb','#c2410c','#7c3aed','#be185d','#0e7490','#a16207','#4d7c0f'];
+function colorOf(s){ let h=0; for(const ch of String(s)) h=(h*31+ch.charCodeAt(0))>>>0; return PEER_COLORS[h % PEER_COLORS.length]; }
+let peerTimer = null, lastPeerSig = '', staleBy = '';
+function renderPeers(users){
+  const box = $('peers'), txt = $('peerText');
+  const others = users.filter(u => !u.self);
+  const sig = JSON.stringify(users.map(u => [u.user_id, u.editing, u.tabs]));
+  if(sig === lastPeerSig) return; lastPeerSig = sig;
+  box.innerHTML = '';
+  if(users.length === 0 || (users.length === 1 && others.length === 0)){ box.style.display='none'; txt.textContent=''; return; }
+  box.style.display = 'flex';
+  const MAX = 6;
+  users.slice(0, MAX).forEach(u => {
+    const d = document.createElement('div');
+    d.className = 'peer' + (u.editing ? ' editing' : '');
+    d.style.background = colorOf(u.user_id);
+    d.textContent = (Array.from(u.name || '?')[0] || '?').toUpperCase();
+    d.title = (u.self ? '我（' + u.name + '）' : u.name + (u.email ? ' <' + u.email + '>' : ''))
+      + ' · ' + (u.can_edit ? (u.editing ? '正在编辑' : '可编辑') : '只读查看')
+      + (u.tabs > 1 ? ' · 打开了 ' + u.tabs + ' 个窗口' : '');
+    box.appendChild(d);
+  });
+  if(users.length > MAX){ const m = document.createElement('div'); m.className='peer more'; m.textContent='+'+(users.length-MAX); m.title = users.slice(MAX).map(u=>u.name).join('、'); box.appendChild(m); }
+  const editing = others.filter(u => u.editing);
+  txt.textContent = editing.length
+    ? editing.slice(0,2).map(u=>u.name).join('、') + (editing.length>2 ? ' 等 '+editing.length+' 人' : '') + ' 正在编辑'
+    : '另有 ' + others.length + ' 人在查看';
+  box.setAttribute('data-n', users.length);
+}
+function renderStale(users, serverRev){
+  const el = $('stale');
+  if(!serverRev || !baseRev || serverRev === baseRev){ el.style.display = 'none'; return; }
+  el.style.display = 'inline-block'; el.textContent = '文档已有新版本（他人已保存）';
+  const a = document.createElement('a'); a.textContent = '重新加载';
+  a.onclick = () => { if(dirty && !confirm('重新加载会丢弃你当前未保存的修改，确定吗？')) return; dirty = false; location.reload(); };
+  el.appendChild(a);
+}
+async function beat(leave){
+  if(!nodeId || !S) return;
+  const url = '/api/v1/nodes/' + encodeURIComponent(nodeId) + '/office/presence';
+  const body = JSON.stringify({client: clientId, editing: !!dirty, leave: !!leave});
+  if(leave){ try{ navigator.sendBeacon(url, new Blob([body], {type:'application/json'})); }catch(e){} return; }
+  try{
+    const r = await fetch(url, {method:'POST', credentials:'same-origin', headers:authHeaders({'Content-Type':'application/json'}), body});
+    if(!r.ok) return;
+    const j = await r.json();
+    renderPeers(j.users || []);
+    renderStale(j.users || [], j.revision_id);
+  }catch(e){ /* 网络抖动不打扰用户 */ }
+}
+function startPresence(){
+  if(peerTimer) return;
+  beat(false); peerTimer = setInterval(() => beat(false), 8000);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) beat(false); });
+  window.addEventListener('pagehide', () => beat(true));
+}
+
+/* ---------- 粘贴/插入图片：写入 x2t 文件系统，保存时才能带上 ---------- */
+function onWriteFile(evt){
+  try{
+    const d = evt && evt.data; if(!d || !d.data || !d.file) return;
+    const bytes = d.data instanceof Uint8Array ? d.data : new Uint8Array(d.data);
+    try{ window.Module.FS.writeFile('/working/media/' + d.file, bytes); }catch(e){}
+    const e2 = (d.file.split('.').pop() || 'png').toLowerCase();
+    const mt = {png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',bmp:'image/bmp',webp:'image/webp',svg:'image/svg+xml'}[e2] || 'image/png';
+    const url = URL.createObjectURL(new Blob([bytes], {type: mt}));
+    media['media/' + d.file] = url;
+    docEditor.sendCommand({command:'asc_setImageUrls', data:{urls: media}});
+    docEditor.sendCommand({command:'asc_writeFileCallback', data:{path:url, imgName:d.file}});
+  }catch(e){
+    console.error(e);
+    try{ docEditor.sendCommand({command:'asc_writeFileCallback', data:{success:false, error:String(e.message||e)}}); }catch(_){}
+  }
+}
+
+/* ---------- 主流程 ---------- */
+const DOC_TYPE = {docx:'word',doc:'word',odt:'word',xlsx:'cell',xls:'cell',ods:'cell',pptx:'slide',ppt:'slide',odp:'slide'};
+
+async function main(){
+  if(!/^[A-Za-z0-9_-]{8,64}$/.test(nodeId)){ fatal('链接无效'); return; }
+  progress(4, '获取文档信息…');
+  const r = await fetch('/api/v1/nodes/' + encodeURIComponent(nodeId) + '/office/session', {method:'POST', credentials:'same-origin', headers:authHeaders({'Content-Type':'application/json'}), body:'{}'});
+  if(r.status === 401){
+    if(shareTok){ fatal('外链凭证无效或已过期，请关闭后从分享页重新打开'); return; }
+    location.href = '/?next=' + encodeURIComponent(location.pathname); return;
+  }
+  S = await r.json().catch(() => ({}));
+  if(!r.ok){ fatal(S.error === 'forbidden' ? '你没有权限打开这份文档' : (S.error || '无法创建编辑会话')); return; }
+  if(S.editor_mode === 'document_server' && S.editor_url){
+    location.replace(shareTok ? (S.editor_url + '#share_token=' + encodeURIComponent(shareTok)) : S.editor_url);
+    return;
+  }
+  if(S.editor_mode !== 'wasm_office'){ fatal(S.message || '此文件类型不支持在线编辑', true); return; }
+
+  RT = S.wasm.runtime_url || RT;
+  ext = S.wasm.ext; baseRev = S.wasm.revision_id || ''; canEdit = !!S.wasm.can_edit;
+  const dtype = DOC_TYPE[ext];
+  $('title').textContent = S.filename; document.title = S.filename + ' · Fasteda Drive';
+  if(S.wasm.save_as){
+    const l=$('legacy'); l.style.display='inline-block';
+    l.textContent = '.'+ext+' 为旧格式：保存时将另存为 .'+S.wasm.save_as+'，原文件保持不变';
+    saveExt = S.wasm.save_as;
+  }
+  if(S.download_url){ const d=$('dl'); d.href=S.download_url; d.style.display=''; }
+  if(canEdit) $('saveBtn').style.display='';
+
+  progress(10, '下载文档…');
+  const dr = await fetch(S.document_url, {credentials:'same-origin', headers:authHeaders()});
+  if(!dr.ok){ fatal('下载文档失败（HTTP '+dr.status+'）', true); return; }
+  const buf = await dr.arrayBuffer();
+
+  progress(22, '加载编辑器内核…（首次打开约需数秒，之后会走浏览器缓存）');
+  await withTimeout(loadScript(RT + '/web-apps/apps/api/documents/api.js'), 60000, '编辑器内核加载超时');
+  if(!window.DocsAPI){ fatal('编辑器内核加载失败', true); return; }
+
+  progress(40, '初始化文档转换引擎（WebAssembly）…');
+  await withTimeout(initX2T(), 120000, '转换引擎初始化超时');
+
+  progress(70, '解析文档…');
+  await new Promise(r => setTimeout(r, 30)); // 让进度条先绘制
+  const bin = openWithX2T(buf);
+
+  progress(82, '启动编辑器…');
+  const events = {
+    onAppReady(){
+      try{
+        if(Object.keys(media).length) docEditor.sendCommand({command:'asc_setImageUrls', data:{urls: media}});
+        docEditor.sendCommand({command:'asc_openDocument', data:{buf: bin}});
+      }catch(e){ fatal('打开文档失败：' + (e.message||e), true); }
+    },
+    onDocumentReady(){
+      ready = true; $('boot').style.display = 'none'; refreshStatus(); startPresence();
+    },
+    onDocumentStateChange(e){ const m = !!(e && e.data); if(m){ userEdited = true; } const was = dirty; dirty = m && canEdit; refreshStatus(); if(was !== dirty && peerTimer) beat(false); },
+    onSave, writeFile: onWriteFile,
+    onError(e){ console.error('editor error', e); }
+  };
+  docEditor = new window.DocsAPI.DocEditor('editor', {
+    documentType: dtype,
+    // url 必须是 _offline_：否则编辑器会去连 Document Server 拉文件，内置 WASM 会一直停在「启动编辑器」
+    document: { title: S.filename, url: '_offline_', fileType: ext, permissions: { edit: canEdit, chat: false, protect: false, download: !!S.download_url, print: true } },
+    editorConfig: {
+      lang: 'zh',
+      mode: canEdit ? 'edit' : 'view',
+      user: { id: 'me', name: S.wasm.user_name || '' },
+      customization: { help:false, about:false, hideRightMenu:true, features:{ spellcheck:{ change:false } }, anonymous:{ request:false, label:'Guest' } }
+    },
+    events
+  });
+  setTimeout(() => { if(!ready){ fatal('编辑器启动超时，请刷新重试；若反复出现请联系管理员检查 office-runtime 是否完整。', true); } }, 150000);
+}
+main().catch(e => { console.error(e); fatal(String(e && e.message || e), true); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fasteda Drive</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAGyUlEQVR4nLxXf3BUV/X/nPvey+7bTTclP78lfKMwoaXZkgS2KnbsBOxgGWCwtcaJ2mkHTImiIlTqDNaSYQapNtFSpjqlQijUdjpMW2mp1aFCiB0HCTAE/oghnVoCCYoJZBf2V/a9d4/z3u6GZMmyi854Znb2vXfPvedzzr3nnM9Vka+0tgpf0ZLbpWoq4bX3jwDgTJUFCxbowWDQ09fXd2Wq8amE8lEqbO8slZJ3MaEBgAGi/QqwMbxh0UhKRfj9dVsB/g4zawD1qioaz5w580mutUU+ACzmXzBhIUA2YI2Yv24x1qXH/f6532KWawEojlfEfsviV/NxMDeA1k6ViL5g26YkAhUgKdhaklZhxgrnj1mk3u3wB+rr60v/ewC9w8ySI2AmdtaGBbBgUPC6EhUn8aVilJSxRCIRy7X8TQ/h9KrZy+mvG4tjctkF6SudCSINSRxQhwf+Ma2qulFVxWUi1Ka8JhshEVnM2N3b2xvOBSDrHt1xx52ldfPvHn70G01ZJ8fjYxi4cB7Hjh1Hf3+/5VK1IVUVx5n5YFlZcUdXV5eZC0BWqZg1q7y5ZQ3nK729f+Pm1Wt4+qeqX66oqPXeusVWFhUb9nrR2um2I3OrANLyzoHf813++u6qqqppmSYCgYCnrq6ucuI35xB6nuv8P0/hkbevVswY0Av5nKftcLucfZ/vP4nciuVLsafj5c8UeIreq6mpKUjbqamp3RSPG4OGIT/y+2tP+v3+OqTzVvvSYzsYeDD1boOaZxVPd98TPf+5FcuXTTJwpOtDnBs47/xGg0GUFBdDUZRJOjMqK+Hz3fb/fzh4SF4LjR7x+2sfJkJ7skg5UkYkFtXUzPmNgl8e1VW2tjsFhpIRIYJKljntnvDfyzMBND36ODweHYODQ/JUz+no8y+8KILBoAjMnwchrmd1Xe1cHOn682fH4tEOTXM9CeDudIoSOU/FsVj0FQGvZhLLawAZAAkiKMx28ePoVCEuLSnB6uZV/O2WZmvrls1X33vnreHImGn+YP1Tk/RsG82rVnpMqKuIyDmUnOoObFcWZlZVNS7Qcq8B4BWAFXskNX2Mrl3eebO91nU94myuUGhlSwv5Ssv4rbf3T9JZvPgBuFzuLwOon/A53aTe7enpGXZiFi0q+jkxrQP4IBjvE/NK/Y/bDmSxLQsLC0Nut9upcjHT0iVLsWr1E/zGvjcnKXp0HXfdOTvAzCV2pSSiC0R0FBDPJBKxxzFeCVvuNaJOFJyfI7fNmlU+lXUiMtPGx0zpChtWoVdVImXlJdFYLGannjZRv6KiXDn38ce/tSzx7Nmzp89lrjdlKa6pmVfNbKzPEgFYkpWYKfWoaXl8BepVtyri2XRtCYWMH1+82Hd5qjE1adDOV/X7AB4hwqcBy8cgZaoJkoQ2EjdKmUFeTUTSxoeHh9267r7BoUuX/hW/eLFv1NPe+SBYtkCiDIK6NTO6JbRx+WhqgroJ4PXXm0nyqGZxyBklgHVVcbYikUi4tm3/1e1NX2uc1FuisRjO9n/Uo7f/KQDm3QwqJAECY76heCqxb983RUNDg0rELTe0U5rYbieL7T0RWBVkWpaF7S/+2hsKXaVHvvLQJL0PPjiEsbH4AbDyhB0wh0swVCYYTLRY/2RahRoOh4mZ1HR2pPy2m2vIboqZxi+PjGDXSy/ZihQOXvH19Jx2LVu6RH3h+bYMkIydHbujKswOAG0ELmCHzsGyC51DXjRB6smTJw2/v3Y/QI1pRkNEdq14F8CcTAA/27I5vQ1UVOTzbt70NAoKCm6I0p5XX8OpntNtQwMD//QCuySwdJwASdgb0R0LiUvOGXC7te/GYkaUiJqYEQN4ZyRi7gDwo8yFFzbcn21nxuVY93H89NnnjhZ5XVuHAEQ2LOzytB3+IZNYD7KjKt+XpngamxdN5guNjY3pZnTLfCCfdmzzy3S7z+nF/4qQZOWEIqbKwcEhvPb6G1knpylZd/eJyKkricH4gocSxve+WkVSroXm3YYnP5+TlN40FA4pZVnsdmlNQogvgq7rMzMZhrXOAp8YfazNx4W+3QBKHMZMYoxY7o0+9cDaXDekvG5Gfv/cfmZU2rVivF8SIm53wXQ7i/S2w3sAPJxs6ZyuoKZCNGfC7WlKyedmZNcJPV0lJ8gl23gSDPmSwWGb1CgpxwSzkXP9fADYZt/MDCUz/W78WcrXmTmVUiQoSe2OR8J/uan3SHPCXFJVNeNDy5IzAaomIoNI7I1EQs+EQiHHqHnfzD6tYGaMIOuTVRqHIGmN+ZOVoXzWz1uqq6tdgUBAy6qw44SWyvO85d8BAAD//xTMlbQgskEDAAAAAElFTkSuQmCC" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="fasteda-build" content="@@BUILD@@" />
+</head>
+<body>
+  <!-- Login -->
+  <div id="loginView">
+    <div class="login-hero">
+      <div class="brand-mark"><span class="glyph" role="img" aria-label="Fasteda">D</span><span>Fasteda</span></div>
+      <div>
+        <h1>Fasteda Drive</h1>
+        <p class="lead">安全可控的云端文件空间：存储、权限、版本与在线协同。</p>
+      </div>
+      <footer>私有化一键部署 · 开源编辑优先</footer>
+    </div>
+    <aside class="login-aside">
+      <div class="login-form" role="form" aria-labelledby="loginTitle">
+        <h2 id="loginTitle">欢迎回来</h2>
+        <p class="muted" id="loginSub">使用账号进入你的空间</p>
+        <div class="auth-tabs" id="authTabs" role="tablist">
+          <button type="button" class="active" id="tabAccount" role="tab" aria-selected="true" onclick="setAuthMode('account')">账号登录</button>
+          <button type="button" id="tabDir" role="tab" aria-selected="false" onclick="setAuthMode('directory')">企业目录</button>
+        </div>
+        <div class="form-error" id="loginError" role="alert"></div>
+
+        <div id="setupPane" class="hidden">
+          <div class="field">
+            <label for="setupOrg">组织名称</label>
+            <input id="setupOrg" placeholder="默认：Default" value="Default" />
+          </div>
+          <div class="field">
+            <label for="setupEmail">管理员邮箱</label>
+            <input id="setupEmail" type="email" autocomplete="username" placeholder="admin@company.com" />
+          </div>
+          <div class="field">
+            <label for="setupName">显示名称</label>
+            <input id="setupName" placeholder="Administrator" value="Administrator" />
+          </div>
+          <div class="field">
+            <label for="setupPass">管理员密码（至少 8 位）</label>
+            <input id="setupPass" type="password" autocomplete="new-password" placeholder="设置管理员登录密码" />
+          </div>
+          <div class="field">
+            <label for="setupPass2">确认密码</label>
+            <input id="setupPass2" type="password" autocomplete="new-password" placeholder="再次输入密码" />
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnSetup" onclick="doSetupInit()">完成初始化并登录</button>
+          </div>
+          <div class="form-footer">
+            <span class="muted">初始化完成后此向导将自动关闭，后续可在「管理 → 用户」中新增成员</span>
+          </div>
+        </div>
+
+        <div id="accountPane">
+          <div class="field">
+            <label for="email">邮箱</label>
+            <input id="email" type="email" autocomplete="username" placeholder="you@company.com" value="admin@fasteda.local" />
+          </div>
+          <div class="field">
+            <label for="password">密码</label>
+            <input id="password" type="password" autocomplete="current-password" placeholder="输入密码" value="Admin123!" />
+          </div>
+          <div class="field hidden" id="tenantField">
+            <label for="loginTenant">选择组织</label>
+            <select id="loginTenant" style="width:100%;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-size:14px"></select>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" id="keepLogin" checked /> 保持登录（30 天内不用重新输入密码）</label>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnLogin" onclick="doLogin()">登录</button>
+          </div>
+          <div class="form-footer">
+            <span class="muted">还没有账号？</span>
+            <button type="button" class="btn btn-ghost" id="btnRegister" onclick="doRegister()">创建账号</button>
+          </div>
+        </div>
+
+        <div id="dirPane" class="hidden">
+          <div class="field">
+            <label for="connId">连接器 ID</label>
+            <select id="connId" style="width:100%;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-size:14px"><option value="">请选择企业目录</option></select>
+            <p class="field-hint">支持 Windows AD / FreeIPA 绑定账号</p>
+          </div>
+          <div class="field">
+            <label for="dirUser">目录用户名</label>
+            <input id="dirUser" autocomplete="username" placeholder="sAMAccountName / uid" />
+          </div>
+          <div class="field">
+            <label for="dirPass">目录密码</label>
+            <input id="dirPass" type="password" autocomplete="current-password" placeholder="目录密码" />
+          </div>
+          <div class="field">
+            <label><input type="checkbox" id="keepLoginDir" checked /> 保持登录（30 天内不用重新输入密码）</label>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btnDirLogin" onclick="dirLogin()">目录登录</button>
+          </div>
+          <div class="form-footer">
+            <span class="muted">使用企业 AD / FreeIPA 账号直接登录，首次登录将自动开通云盘空间</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- App -->
+  <div id="appView" class="hidden">
+    <header class="app-top">
+      <div class="brand-mark"><span class="glyph" role="img" aria-label="Fasteda">D</span><span>Fasteda Drive</span></div>
+      <div class="global-search">
+        <input id="globalSearchInput" type="search" placeholder="全局搜索文件…" onkeydown="if(event.key==='Enter')doGlobalSearch()" />
+        <button type="button" class="btn btn-sm" onclick="doGlobalSearch()">搜索</button>
+      </div>
+      <div class="user-chip">
+        <div class="notif-wrap">
+          <button type="button" class="notif-btn" onclick="toggleNotifPanel(event)" title="通知">通知<span class="notif-dot" id="notifDot">0</span></button>
+          <div class="notif-panel" id="notifPanel">
+            <header>
+              <span>通知</span>
+              <button type="button" class="btn btn-sm" onclick="markAllNotifsRead()">全部已读</button>
+            </header>
+            <div id="notifList"><div class="empty" style="padding:1rem">暂无通知</div></div>
+          </div>
+        </div>
+        <span id="who"></span>
+        <button type="button" class="btn btn-sm" onclick="openClientModal()" title="下载桌面同步客户端，并与当前账号自动联动">⬇ 同步客户端</button>
+        <button type="button" class="btn btn-sm" id="accountHeaderBtn" onclick="tab('account')">账号</button>
+        <button type="button" class="btn btn-sm" onclick="logout()">退出</button>
+      </div>
+    </header>
+    <div class="app-body">
+      <nav class="app-nav" aria-label="主导航">
+        <div class="nav-section-label">空间</div>
+        <div class="space-list" id="spaceList"></div>
+        <div class="quota-bar-wrap" id="quotaBar">
+          <div class="qlabel"><span>空间用量</span><span id="quotaText">—</span></div>
+          <div class="quota-track"><div class="quota-fill" id="quotaFill"></div></div>
+        </div>
+        <div class="nav-section-label">功能</div>
+        <button type="button" class="active" data-tab="files" onclick="tab('files')">文件</button>
+        <button type="button" data-tab="recents" onclick="tab('recents')">最近<span class="nav-badge empty" id="badge-recents">0</span></button>
+        <button type="button" data-tab="favorites" onclick="tab('favorites')">收藏<span class="nav-badge empty" id="badge-favorites">0</span></button>
+        <button type="button" data-tab="shared" onclick="tab('shared')">与我共享<span class="nav-badge empty" id="badge-shared">0</span></button>
+        <button type="button" data-tab="trash" onclick="tab('trash')">回收站<span class="nav-badge empty" id="badge-trash">0</span></button>
+        <button type="button" data-tab="shares" onclick="tab('shares')">外链</button>
+        <button type="button" data-tab="account" id="accountNavBtn" onclick="tab('account')">账号</button>
+        <button type="button" data-tab="audit" id="auditNavBtn" onclick="tab('audit')">审计</button>
+        <button type="button" data-tab="dir" id="dirNavBtn" onclick="tab('dir')">AD / IPA 同步</button>
+        <button type="button" class="nav-rich" data-tab="api" onclick="tab('api')" title="用个人 Token 从脚本或第三方系统调用接口">开放 API<span class="nav-hint">脚本调用 · Token</span></button>
+        <button type="button" data-tab="admin" id="adminNavBtn" class="hidden" onclick="tab('admin')">管理</button>
+      </nav>
+      <section class="app-main">
+        <div id="filesTab">
+          <div class="drive-toolbar">
+            <div class="crumb-nav" id="crumb" aria-label="路径"></div>
+            <div class="search-box">
+              <input id="searchInput" type="search" placeholder="搜索当前空间…" onkeydown="if(event.key==='Enter')doSearch()" />
+              <button type="button" class="btn btn-sm" onclick="doSearch()">搜索</button>
+            </div>
+            <div class="drive-actions">
+              <select id="sortSelect" class="toolbar-select" onchange="refresh()" title="排序">
+                <option value="name">按名称</option>
+                <option value="mtime">按时间</option>
+                <option value="size">按大小</option>
+              </select>
+              <select id="typeFilter" class="toolbar-select" onchange="refresh()" title="类型">
+                <option value="">全部</option>
+                <option value="folder">文件夹</option>
+                <option value="file">文件</option>
+              </select>
+              <div class="new-menu" id="newMenu">
+                <button type="button" class="btn btn-sm" onclick="toggleNewMenu(event)">新建 ▾</button>
+                <div class="new-drop">
+                  <button type="button" onclick="mkdir();closeNewMenu()">文件夹</button>
+                  <button type="button" onclick="createDoc('docx');closeNewMenu()">Word 文档</button>
+                  <button type="button" onclick="createDoc('xlsx');closeNewMenu()">Excel 表格</button>
+                  <button type="button" onclick="createDoc('pptx');closeNewMenu()">PPT 演示文稿</button>
+                  <button type="button" onclick="createDoc('md');closeNewMenu()">Markdown 文档</button>
+                  <button type="button" onclick="createDoc('txt');closeNewMenu()">文本文档 (.txt)</button>
+                  <button type="button" onclick="createDoc('json');closeNewMenu()">JSON 文件</button>
+                  <button type="button" onclick="createDoc('csv');closeNewMenu()">CSV 表格</button>
+                  <button type="button" onclick="createDoc('html');closeNewMenu()">HTML 页面</button>
+                  <button type="button" onclick="createDoc('other');closeNewMenu()">其他文本文件…</button>
+                </div>
+              </div>
+              <label class="btn btn-sm btn-primary" style="display:inline-flex;align-items:center;gap:0.35rem;">
+                导入
+                <input type="file" id="fileInput" class="sr-only" multiple onchange="uploadFromInput(this)" />
+              </label>
+              <input type="file" id="folderInput" class="sr-only" webkitdirectory multiple onchange="uploadFromInput(this)" />
+              <button type="button" class="btn btn-sm" onclick="toggleDetailDrawer()">详情</button>
+              <button type="button" class="btn btn-sm" onclick="showTransfer()">传输</button>
+            </div>
+          </div>
+          <div id="searchBanner" class="selected-banner" style="display:none">
+            <span id="searchBannerText"></span>
+            <div class="bulk-actions"><button type="button" class="btn btn-sm" onclick="clearSearch()">清除搜索</button></div>
+          </div>
+          <div class="selected-banner" id="selectedBanner">
+            <span id="selectedBannerText"></span>
+            <div class="bulk-actions">
+              <button type="button" class="btn btn-sm" onclick="openMoveModal()">移动</button>
+              <button type="button" class="btn btn-sm" onclick="bulkCopy()">复制</button>
+              <button type="button" class="btn btn-sm" onclick="bulkZip()">打包下载</button>
+              <button type="button" class="btn btn-sm" onclick="bulkTrash()">删除</button>
+              <button type="button" class="btn btn-sm" onclick="clearSelection()">取消选择</button>
+            </div>
+          </div>
+          <div class="file-table-wrap" id="fileDropZone">
+            <table>
+              <thead>
+                <tr>
+                  <th class="col-check"><input type="checkbox" class="check" id="checkAll" onclick="toggleCheckAll(this)" title="全选" /></th>
+                  <th>名称</th>
+                  <th class="col-mtime">最近修改</th>
+                  <th class="col-size">大小</th>
+                  <th class="col-ops"></th>
+                </tr>
+              </thead>
+              <tbody id="fileBody"></tbody>
+            </table>
+            <div id="dropOverlay" class="drop-overlay hidden">松开以上传文件到当前目录</div>
+          </div>
+          <p class="muted" style="margin:0.65rem 0 0;font-size:0.8rem">提示：勾选多选；拖入本地文件可上传；拖到文件夹可移动；空目录可点击上传。</p>
+        </div>
+
+
+
+
+        <div id="gsearchTab" class="hidden">
+          <div class="panel-head">
+            <h2>搜索结果</h2>
+            <button type="button" class="btn btn-sm" onclick="tab('files')">返回文件</button>
+          </div>
+          <p class="muted" style="margin:0 0 0.85rem" id="gsearchHint"></p>
+          <div class="file-table-wrap">
+            <table>
+              <thead><tr><th>名称</th><th>所在空间</th><th>路径</th><th>大小</th><th></th></tr></thead>
+              <tbody id="gsearchBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="recentsTab" class="hidden">
+          <div class="panel-head"><h2>最近</h2><button type="button" class="btn btn-sm" onclick="loadRecents()">刷新</button></div>
+          <div class="file-table-wrap"><table><thead><tr><th>名称</th><th>访问时间</th><th>大小</th><th></th></tr></thead><tbody id="recentsBody"></tbody></table></div>
+        </div>
+        <div id="favoritesTab" class="hidden">
+          <div class="panel-head"><h2>收藏</h2><button type="button" class="btn btn-sm" onclick="loadFavorites()">刷新</button></div>
+          <div class="file-table-wrap"><table><thead><tr><th>名称</th><th>收藏时间</th><th>大小</th><th></th></tr></thead><tbody id="favoritesBody"></tbody></table></div>
+        </div>
+        <div id="sharedTab" class="hidden">
+          <div class="panel-head"><h2>与我共享</h2><button type="button" class="btn btn-sm" onclick="loadSharedWithMe()">刷新</button></div>
+          <p class="muted" style="margin:0 0 0.85rem">同事共享给你的文件与文件夹。</p>
+          <div class="file-table-wrap"><table><thead><tr><th>名称</th><th>权限</th><th>大小</th><th></th></tr></thead><tbody id="sharedBody"></tbody></table></div>
+        </div>
+        <div id="trashTab" class="hidden">
+          <div class="panel-head">
+            <h2>回收站</h2>
+            <button type="button" class="btn btn-sm" onclick="loadTrash()">刷新</button>
+            <button type="button" class="btn btn-sm" onclick="restoreSelectedTrash()">恢复所选</button>
+            <button type="button" class="btn btn-sm" onclick="purgeSelectedTrash()">彻底删除所选</button>
+            <button type="button" class="btn btn-sm" onclick="emptyTrash()">清空回收站</button>
+          </div>
+          <p class="muted" style="margin:0 0 0.85rem">回收站文件将在约 30 天后自动清理。恢复后回到原目录。</p>
+          <div class="file-table-wrap">
+            <table>
+              <thead><tr>
+                <th class="col-check"><input type="checkbox" class="check" id="trashCheckAll" onclick="toggleTrashCheckAll(this)" /></th>
+                <th>名称</th><th>删除时间</th><th>大小</th><th></th>
+              </tr></thead>
+              <tbody id="trashBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="sharesTab" class="hidden">
+          <div class="panel-head">
+            <h2>已分享外链</h2>
+            <button type="button" class="btn btn-sm" onclick="loadShares()">刷新</button>
+          </div>
+          <p class="muted" style="margin:0 0 0.85rem">此处可查看、编辑与撤销外链。新建请在「文件」页对文件点「分享」。</p>
+          <div class="file-table-wrap">
+            <table>
+              <thead><tr><th>文件</th><th>链接</th><th>权限</th><th>访问</th><th>有效期</th><th>创建时间</th><th></th></tr></thead>
+              <tbody id="shareBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="accountTab" class="hidden">
+          <div class="panel-head"><h2>账号设置</h2></div>
+          <div class="space-settings-card" style="max-width:420px">
+            <div class="field"><label>邮箱</label><input id="acctEmail" disabled /></div>
+            <div class="field"><label>显示名称</label><input id="acctDisplayName" /></div>
+            <button type="button" class="btn btn-primary" style="width:auto" onclick="saveAccountProfile()">保存资料</button>
+            <hr style="border:0;border-top:1px solid var(--line);margin:1.25rem 0" />
+            <h3 style="margin:0 0 0.75rem;font-size:1rem;font-family:var(--font-display)">修改密码</h3>
+            <div class="field"><label>当前密码</label><input id="acctCurPass" type="password" autocomplete="current-password" /></div>
+            <div class="field"><label>新密码</label><input id="acctNewPass" type="password" autocomplete="new-password" /></div>
+            <div class="field"><label>确认新密码</label><input id="acctNewPass2" type="password" autocomplete="new-password" /></div>
+            <button type="button" class="btn btn-primary" style="width:auto" onclick="changeAccountPassword()">更新密码</button>
+          </div>
+          <div class="space-settings-card" style="max-width:720px;margin-top:1rem">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem">
+              <h3 style="margin:0;font-size:1rem;font-family:var(--font-display)">登录设备与会话</h3>
+              <span style="display:flex;gap:.4rem">
+                <button type="button" class="btn btn-sm" onclick="loadMySessions()">刷新</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="revokeOtherSessions()">退出其他所有设备</button>
+              </span>
+            </div>
+            <p class="muted" style="margin:0 0 .6rem;font-size:.84rem">这里列出当前账号所有未过期的登录。如发现陌生设备，可立即注销；修改密码后也建议退出其他设备。</p>
+            <div class="file-table-wrap" style="overflow-x:auto">
+              <table style="table-layout:auto;width:100%">
+                <thead><tr><th>设备 / 浏览器</th><th>IP</th><th>登录时间</th><th>到期</th><th></th></tr></thead>
+                <tbody id="mySessionsBody"><tr><td colspan="5" class="muted">加载中…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="auditTab" class="hidden">
+          <div class="panel-head">
+            <h2>审计</h2>
+            <button type="button" class="btn btn-sm" onclick="loadAudit()">刷新</button>
+          </div>
+          <div class="file-table-wrap">
+            <table>
+              <thead><tr><th>时间</th><th>动作</th><th>资源</th><th>详情</th></tr></thead>
+              <tbody id="auditBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="dirTab" class="hidden">
+          <div class="panel-head">
+            <h2>AD / FreeIPA 目录同步</h2>
+            <button type="button" class="btn btn-sm" onclick="loadConns()">刷新</button>
+          </div>
+          <p class="muted" style="margin:0 0 1rem" id="dirAdminHint">支持从 Windows AD / FreeIPA 一键同步或定时自动同步企业用户与部门，并支持首次目录登录自动开户（无需员工手动绑定）。</p>
+
+          <div class="file-table-wrap" style="margin-bottom:1.25rem;overflow-x:auto">
+            <table style="table-layout:auto;width:100%">
+              <thead>
+                <tr>
+                  <th style="min-width:12rem">目录与服务器</th>
+                  <th style="min-width:10rem">Base DN</th>
+                  <th style="min-width:11rem">同步策略</th>
+                  <th style="min-width:11rem">上次同步</th>
+                  <th style="width:4.5rem">状态</th>
+                  <th style="min-width:14rem;text-align:right">操作</th>
+                </tr>
+              </thead>
+              <tbody id="connBody"></tbody>
+            </table>
+          </div>
+
+          <div id="dirAccountsCard" class="hidden" style="margin-bottom:1.25rem">
+            <div class="panel-head" style="margin-bottom:0.5rem">
+              <h2 style="font-size:1.05rem">目录账号管理</h2>
+              <button type="button" class="btn btn-sm" onclick="loadDirAccounts()">刷新</button>
+            </div>
+            <p class="muted" style="margin:0 0 0.75rem;font-size:0.84rem">通过同步、批量导入或首次登录自动开户产生的 AD / FreeIPA 账号。「目录中已不存在」表示最近一次同步未在目录中找到该账号（如离职）。</p>
+            <div id="dirAccStats" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.6rem">
+              <select id="dirAccConn" onchange="dirAccFilterChange()" style="padding:0.4rem 0.5rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;background:#fff"><option value="">全部连接器</option></select>
+              <select id="dirAccStatus" onchange="dirAccFilterChange()" style="padding:0.4rem 0.5rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;background:#fff">
+                <option value="">全部状态</option><option value="active">正常</option><option value="disabled">已停用</option><option value="missing">目录中已不存在</option>
+              </select>
+              <input id="dirAccQ" placeholder="搜索账号 / 姓名 / 部门" oninput="dirAccDebounce()" style="padding:0.4rem 0.6rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;min-width:14rem" />
+              <span style="flex:1"></span>
+              <span class="muted" style="font-size:0.82rem">已选 <b id="dirAccSel">0</b> 个：</span>
+              <button type="button" class="btn btn-sm" onclick="dirAccBatch('enable')">启用</button>
+              <button type="button" class="btn btn-sm" onclick="dirAccBatch('disable')">停用</button>
+              <button type="button" class="btn btn-sm" onclick="dirAccBatch('set_quota')">设置配额</button>
+              <button type="button" class="btn btn-sm" onclick="dirAccBatch('unbind')">解除关联</button>
+            </div>
+            <div class="file-table-wrap" style="overflow-x:auto">
+              <table style="table-layout:auto;width:100%">
+                <thead><tr>
+                  <th style="width:2rem"><input type="checkbox" id="dirAccAll" onchange="dirAccToggleAll(this.checked)" /></th>
+                  <th style="min-width:11rem">账号</th>
+                  <th style="min-width:7rem">来源</th>
+                  <th style="min-width:7rem">部门</th>
+                  <th style="min-width:6rem">状态</th>
+                  <th style="min-width:9rem">最近登录</th>
+                  <th style="min-width:9rem">空间</th>
+                  <th style="min-width:9rem;text-align:right">操作</th>
+                </tr></thead>
+                <tbody id="dirAccBody"></tbody>
+              </table>
+            </div>
+            <div id="dirAccPager"></div>
+          </div>
+
+          <div class="bind-card hidden" id="dirImportCard" style="margin-bottom:1.25rem">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+              <h3 style="margin:0;font-size:1rem;font-family:var(--font-display)">批量导入目录用户 · <span id="importConnLabel" class="muted"></span></h3>
+              <button type="button" class="btn btn-sm" onclick="document.getElementById('dirImportCard').classList.add('hidden')">关闭</button>
+            </div>
+            <input type="hidden" id="importConnId" value="" />
+            <p class="muted" style="margin:0 0 0.5rem;font-size:0.84rem">每行一条，格式：<code>用户名,显示名,邮箱,部门</code>（后三项可省略，导入后自动创建账号、个人空间与部门归属）</p>
+            <textarea id="importCsvText" rows="5" style="width:100%;padding:0.65rem;border:1px solid var(--line-strong);border-radius:8px;font-family:ui-monospace,monospace;font-size:0.84rem" placeholder="zhangsan,张三,zhangsan@corp.com,研发部&#10;lisi,李四,lisi@corp.com,产品部"></textarea>
+            <div style="margin-top:0.6rem;display:flex;gap:0.5rem">
+              <button type="button" class="btn btn-sm btn-primary" onclick="submitImportDirUsers()">立即导入用户</button>
+            </div>
+          </div>
+
+          <div class="stack-form" id="dirAdminForm" style="margin-bottom:1.25rem">
+            <h3 style="margin:0 0 0.75rem;font-size:1rem;font-family:var(--font-display)" id="connFormTitle">添加目录连接器</h3>
+            <input type="hidden" id="connEditId" value="" />
+            <div class="field">
+              <label for="connType">目录类型</label>
+              <select id="connType" style="width:100%;padding:0.65rem 0.75rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;background:#fff">
+                <option value="windows_ad">Windows AD</option>
+                <option value="freeipa">FreeIPA</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="connHost">主机</label>
+              <input id="connHost" placeholder="ldap.example.com 或 mock-ad.local" />
+            </div>
+            <div class="field">
+              <label><input type="checkbox" id="connTLS" checked onchange="syncConnPortFromTLS()" /> 使用 TLS</label>
+            </div>
+            <div class="field">
+              <label for="connPort">端口</label>
+              <input id="connPort" type="number" value="636" />
+              <span class="muted" style="font-size:0.78rem">TLS 默认 636，非 TLS 默认 389（勾选变化时自动切换）</span>
+            </div>
+            <div class="field">
+              <label for="connBindDN">服务账号 Bind DN / UPN</label>
+              <input id="connBindDN" placeholder="svc@example.com 或 CN=svc,OU=Service,DC=example,DC=com" />
+            </div>
+            <div class="field">
+              <label for="connBindPass">Bind 密码</label>
+              <input id="connBindPass" type="password" placeholder="服务账号密码；编辑时留空表示不修改" />
+            </div>
+            <div class="field">
+              <label for="connBaseDN">Base DN</label>
+              <input id="connBaseDN" placeholder="DC=example,DC=com" />
+            </div>
+            <div class="field">
+              <label for="connFilter">用户过滤器</label>
+              <input id="connFilter" placeholder="(sAMAccountName={username}) 或 (uid={username})" />
+              <span class="muted" style="font-size:0.78rem">同步时会自动限定为真实用户账号，不会导入安全组 / 计算机账号。</span>
+            </div>
+            <div class="field" style="display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center">
+              <label><input type="checkbox" id="connAutoSync" checked /> 开启定时自动同步</label>
+              <label style="display:inline-flex;align-items:center;gap:0.4rem">周期(分钟) <input id="connSyncInterval" type="number" value="60" min="5" style="width:5.5rem;padding:0.35rem 0.5rem" /></label>
+              <label><input type="checkbox" id="connJitProvision" checked /> 首次登录自动开户 (JIT)</label>
+            </div>
+            <div class="field">
+              <label for="connMissingPolicy">目录中已不存在的账号（如离职）</label>
+              <select id="connMissingPolicy" style="width:100%;padding:0.65rem 0.75rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;background:#fff">
+                <option value="mark">仅标记，由管理员决定是否停用</option>
+                <option value="disable">自动停用（重新出现在目录后自动恢复）</option>
+              </select>
+              <span class="muted" style="font-size:0.78rem">同步时若账号已不在目录中触发；租户管理员不会被自动停用。</span>
+            </div>
+            <div class="field hidden" id="connEnabledWrap">
+              <label><input type="checkbox" id="connEnabled" checked /> 启用此连接器</label>
+            </div>
+            <p class="muted" style="margin:0 0 0.6rem;font-size:0.8rem">保存前会先用服务账号登录目录。连不上、密码不对或 Base DN 读不到时，不会保存。</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+              <button type="button" class="btn" id="btnTestConn" onclick="testConnector()" style="width:auto">测试连接</button>
+              <button type="button" class="btn btn-primary" id="btnSaveConn" onclick="saveConnector()" style="width:auto;">测试并保存</button>
+              <button type="button" class="btn" id="btnCancelConnEdit" onclick="resetConnForm()" style="width:auto;display:none">取消编辑</button>
+            </div>
+          </div>
+
+          <details class="bind-card" id="userBindCard">
+            <summary style="cursor:pointer;font-weight:600;font-size:0.92rem">高级：将当前本地账号手动关联到 AD / FreeIPA（可选）</summary>
+            <p class="muted" style="margin:0.65rem 0 0.75rem;font-size:0.84rem">仅当您已有本地账号且希望与现有 AD/IPA 账号合并时使用；新员工直接通过上方同步或企业目录登录即可，无需手动绑定。</p>
+            <div id="myBindingsList" style="margin-bottom:0.85rem"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:flex-end">
+              <div class="field" style="margin:0;min-width:10rem;flex:1"><label>连接器 ID</label><input id="bindConnId" placeholder="自动填入或从上方复制" /></div>
+              <div class="field" style="margin:0;min-width:8rem"><label>目录用户名</label><input id="bindUser" /></div>
+              <div class="field" style="margin:0;min-width:8rem"><label>目录密码</label><input id="bindPass" type="password" /></div>
+              <button type="button" class="btn btn-sm" onclick="bindDirectory()">关联</button>
+            </div>
+          </details>
+        </div>
+
+        <div id="apiTab" class="hidden">
+          <div class="panel-head">
+            <h2>开放 API</h2>
+            <button type="button" class="btn btn-sm" onclick="loadApiTokens()">刷新</button>
+          </div>
+          <p class="muted" style="margin:-0.35rem 0 1rem;max-width:46rem;line-height:1.55">个人 Token 用来从脚本、CI 或第三方系统调用与网页相同的接口。权限跟当前账号一致：你能看的文件、能改的目录，Token 也一样。</p>
+          <div class="api-layout">
+            <div class="admin-card">
+              <h3>怎么用</h3>
+              <ol class="api-steps">
+                <li>在右侧填写名称和有效期后创建。明文 <b>只显示这一次</b>，离开本页后无法再查看，请立刻复制保存。</li>
+                <li>请求时带上请求头 <code>Authorization: Bearer &lt;token&gt;</code>。基地址就是当前站点。</li>
+                <li>不再使用时在下方列表里撤销。撤销立即生效，过期的 Token 也会自动失效。</li>
+              </ol>
+              <h4 class="adm-sec">示例 · 查看当前账号</h4>
+              <pre class="out" id="apiExample" style="margin-top:0"></pre>
+              <button type="button" class="btn btn-sm" style="width:auto;margin-top:0.6rem" onclick="copyText(apiExample.textContent).then(()=>toast('示例已复制'),()=>toast('复制失败',false))">复制示例</button>
+            </div>
+            <div class="admin-card">
+              <h3>创建 Token</h3>
+              <div class="field">
+                <label for="apiTokenName">名称</label>
+                <input id="apiTokenName" maxlength="80" placeholder="例如：夜间备份脚本" />
+                <p class="field-hint">用来区分用途，撤销时按这个名字找。</p>
+              </div>
+              <div class="field">
+                <label for="apiTokenDays">有效期</label>
+                <select id="apiTokenDays">
+                  <option value="30">30 天</option>
+                  <option value="90" selected>90 天（推荐）</option>
+                  <option value="180">180 天</option>
+                  <option value="365">365 天</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="createToken()" style="width:auto">创建 Token</button>
+              <div id="apiTokenReveal" class="api-reveal hidden">
+                <div style="font-weight:600">请立即复制，关闭后不再显示</div>
+                <div class="tok" id="apiTokenValue"></div>
+                <div class="api-kvs"><span id="apiTokenMeta"></span></div>
+                <button type="button" class="btn btn-sm" style="width:auto;background:#e7f3ec;border-color:#e7f3ec;color:#12201a" onclick="copyText(apiTokenValue.textContent).then(()=>toast('Token 已复制'),()=>toast('复制失败',false))">复制 Token</button>
+              </div>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h3>我的 Token</h3>
+            <p class="muted" style="margin:-0.35rem 0 0.75rem;font-size:0.84rem">只显示名称和有效期，不保存明文。桌面客户端的配对 Token 也会出现在这里，撤销后该设备需要重新连接。</p>
+            <div class="file-table-wrap">
+              <table>
+                <thead><tr><th>名称</th><th>创建时间</th><th>有效期至</th><th>状态</th><th></th></tr></thead>
+                <tbody id="apiTokenBody"><tr><td colspan="5" class="muted">打开本页后加载</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="adminTab" class="hidden">
+          <div class="panel-head">
+            <h2>企业管理</h2>
+            <button type="button" class="btn btn-sm" onclick="loadAdmin()">刷新</button>
+            <a class="btn btn-sm" href="/api/v1/audit?format=csv" id="auditExportBtn" onclick="exportAudit(event)">导出审计 CSV</a>
+          </div>
+          <div class="admin-subtabs">
+            <button type="button" class="active" data-admin="users" onclick="adminSub('users')">用户</button>
+            <button type="button" data-admin="orgs" onclick="adminSub('orgs')">部门</button>
+            <button type="button" data-admin="spaces" onclick="adminSub('spaces')">空间</button>
+            <button type="button" data-admin="policy" onclick="adminSub('policy')">全局策略</button>
+            <button type="button" data-admin="access" onclick="adminSub('access')">访问地址</button>
+            <button type="button" data-admin="storage" onclick="adminSub('storage')">存储</button>
+          </div>
+          <div class="admin-grid">
+            <div class="admin-card" data-admin-panel="users">
+              <h3>用户管理 <span class="muted" style="font-weight:400;font-size:0.82rem" id="adminUsersCount"></span></h3>
+              <div class="field"><label>邮箱</label><input id="adminUserEmail" /></div>
+              <div class="field"><label>显示名</label><input id="adminUserName" /></div>
+              <div class="field"><label>初始密码</label><input id="adminUserPass" type="password" /></div>
+              <button type="button" class="btn btn-primary" style="width:auto" onclick="adminCreateUser()">创建用户</button>
+              <div class="mem-bar" style="margin-top:1rem">
+                <input id="adminUserQ" placeholder="筛选用户（邮箱 / 名称）" oninput="adminUsersDebounce()" style="padding:0.35rem 0.6rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:0.85rem;min-width:13rem;flex:1" />
+                <select id="adminUserStatus" class="toolbar-select" onchange="adminUsersFilterChange()">
+                  <option value="">全部状态</option>
+                  <option value="active">启用</option>
+                  <option value="disabled">已停用</option>
+                </select>
+                <select id="adminUserSource" class="toolbar-select" onchange="adminUsersFilterChange()">
+                  <option value="">全部来源</option>
+                  <option value="local">本地账号</option>
+                  <option value="directory">目录账号</option>
+                  <option value="ad">Windows AD</option>
+                  <option value="freeipa">FreeIPA</option>
+                </select>
+                <button type="button" class="btn btn-sm" style="width:auto" onclick="adminUsersReset()">重置</button>
+              </div>
+              <div class="file-table-wrap">
+                <table><thead><tr><th>邮箱</th><th>名称</th><th>来源</th><th>状态</th><th></th></tr></thead>
+                <tbody id="adminUsersBody"></tbody></table>
+              </div>
+              <div id="adminUsersPager"></div>
+            </div>
+            <div class="admin-card hidden" data-admin-panel="orgs">
+              <h3>部门</h3>
+              <div class="mem-bar" style="margin-bottom:0.8rem">
+                <input id="adminOrgName" placeholder="新部门名称" style="flex:1;min-width:9rem;padding:0.4rem 0.6rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:0.88rem" onkeydown="if(event.key==='Enter'){event.preventDefault();adminCreateOrg()}" />
+                <select id="adminOrgParent" class="toolbar-select" title="上级部门（可选）；部门最多 5 级"></select>
+                <button type="button" class="btn btn-sm btn-primary" style="width:auto" onclick="adminCreateOrg()">创建部门</button>
+              </div>
+              <p class="muted" style="margin:-0.3rem 0 0.8rem;font-size:0.8rem">在「上级部门」里选择一个部门即可创建子部门，最多支持 5 级（顶级为第 1 级）。目录同步 / 批量导入时，部门可写成路径，如「研发部/前端组/React组」。</p>
+              <div class="org-layout">
+                <div id="adminOrgList" class="org-list"></div>
+                <div id="adminOrgDetail" class="org-detail">
+                  <div id="adminOrgEmpty" class="empty">选择左侧部门，管理其成员</div>
+                  <div id="adminOrgBody" class="hidden">
+                    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;margin-bottom:0.5rem">
+                      <div style="min-width:0">
+                        <div class="muted" id="adminOrgCrumb" style="font-size:0.78rem;overflow-wrap:anywhere"></div>
+                        <h4 class="adm-sec" style="margin:0"><span id="adminOrgTitle"></span> <span class="role-badge" id="adminOrgLevel"></span> <span class="muted" style="font-weight:400;font-size:0.8rem" id="adminOrgCount"></span></h4>
+                      </div>
+                      <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+                        <button type="button" class="btn btn-sm" style="width:auto" id="adminOrgSubBtn" onclick="orgNewChild()">＋ 子部门</button>
+                        <button type="button" class="btn btn-sm" style="width:auto" onclick="orgToggleEdit()">重命名 / 移动</button>
+                        <button type="button" class="btn btn-sm" style="width:auto;color:var(--danger)" onclick="adminDeleteOrg()">删除部门</button>
+                      </div>
+                    </div>
+                    <div id="adminOrgEdit" class="mem-bar hidden">
+                      <input id="adminOrgEditName" placeholder="部门名称" style="flex:1;min-width:8rem;padding:0.4rem 0.6rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:0.88rem" onkeydown="if(event.key==='Enter'){event.preventDefault();orgSaveEdit()}" />
+                      <select id="adminOrgEditParent" class="toolbar-select" title="上级部门"></select>
+                      <button type="button" class="btn btn-sm btn-primary" style="width:auto" onclick="orgSaveEdit()">保存</button>
+                      <button type="button" class="btn btn-sm" style="width:auto" onclick="orgToggleEdit(false)">取消</button>
+                    </div>
+                    <div class="mem-bar">
+                      <label style="display:flex;align-items:center;gap:0.3rem;margin:0"><input type="checkbox" id="orgMemAll" style="width:auto" onchange="orgMemSelectAll(this.checked)" /> 全选</label>
+                      <span class="muted" style="font-size:0.82rem">已选 <b id="orgMemSelN">0</b> 人</span>
+                      <label style="display:flex;align-items:center;gap:0.3rem;margin:0;font-size:0.82rem" title="同时列出所有下级部门的成员（只读）"><input type="checkbox" id="orgMemRec" style="width:auto" onchange="orgMemSel.clear();loadOrgMembers()" /> 含子部门成员</label>
+                      <button type="button" class="btn btn-sm org-mem-batch" style="width:auto;color:var(--danger)" disabled onclick="orgMemRemove()">批量移出部门</button>
+                      <span style="flex:1"></span>
+                      <input id="orgMemFilter" placeholder="筛选成员（姓名 / 邮箱）" oninput="renderOrgMembers()" style="padding:0.35rem 0.6rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:0.85rem;width:12rem" />
+                    </div>
+                    <div id="orgMemList"></div>
+                    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem;align-items:flex-end">
+                      <div class="field ac-wrap" style="margin:0;flex:1;min-width:14rem">
+                        <label>添加成员 · 输入邮箱或姓名前缀（如 liu），从提示中选择；可一次添加多个，用逗号分隔，或粘贴一批邮箱</label>
+                        <input id="orgMemInput" placeholder="user@company.com" autocomplete="off" />
+                        <div id="orgMemAc" class="ac-list hidden"></div>
+                      </div>
+                      <button type="button" class="btn btn-sm btn-primary" style="width:auto" onclick="orgMemAdd()">批量加入</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-card hidden" data-admin-panel="spaces">
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;margin-bottom:0.25rem">
+                <h3 style="margin:0">空间管理</h3>
+                <button type="button" class="btn btn-primary btn-sm" style="width:auto" onclick="toggleAdminWsCreate()">＋ 新建空间</button>
+              </div>
+              <p class="muted" style="margin:0 0 0.75rem;font-size:0.85rem">所有空间的存储位置、成员、配额与水印都在这里统一管理；点「管理」进入单个空间的设置。</p>
+
+              <div id="adminWsCreate" class="hidden" style="border:1px solid var(--line);border-radius:10px;padding:0.85rem 1rem;margin-bottom:1rem;background:#fafcfb">
+                <h3 style="font-size:1rem;margin-bottom:0.6rem">新建空间</h3>
+                <div class="field"><label>名称</label><input id="adminWsName" placeholder="例如：研发共享 / 企业资料库" /></div>
+                <div class="field">
+                  <label>类型</label>
+                  <select id="adminWsKind">
+                    <option value="team">团队空间</option>
+                    <option value="company">企业公共库（自动加入全部员工）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>默认成员角色</label>
+                  <select id="adminWsDefRole">
+                    <option value="viewer">viewer（只读）</option>
+                    <option value="editor" selected>editor（可编辑）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>存储位置</label>
+                  <select id="adminWsStorage"></select>
+                  <span class="muted" style="font-size:0.78rem">空间内所有文件都保存在所选位置，创建后不可更改。在「存储」页添加更多位置。</span>
+                </div>
+                <div class="field">
+                  <label>配额上限</label>
+                  <div class="quota-row">
+                    <input id="adminWsNewQuota" type="number" min="0" step="any" placeholder="留空 = 使用默认配额" />
+                    <select id="adminWsNewQuotaUnit"><option value="M">MB</option><option value="G" selected>GB</option><option value="T">TB</option></select>
+                  </div>
+                </div>
+                <div class="field"><label><input type="checkbox" id="adminWsShare" checked /> 允许外链分享</label></div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-primary" style="width:auto" onclick="createAdminWorkspace()">创建空间</button>
+                  <button type="button" class="btn" style="width:auto" onclick="toggleAdminWsCreate(false)">取消</button>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.6rem">
+                <select id="adminWsKindFilter" class="toolbar-select" onchange="loadAdminSpaces()">
+                  <option value="shared">企业库 + 团队空间</option><option value="company">企业公共库</option><option value="team">团队空间</option><option value="personal">个人空间（每人一个）</option><option value="">全部</option>
+                </select>
+                <input id="adminWsSearch" placeholder="搜索空间名 / 所有者" oninput="adminWsDebounce()" style="padding:0.4rem 0.6rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;min-width:14rem" />
+                <span class="muted" style="font-size:0.82rem" id="adminWsSummary"></span>
+              </div>
+              <div class="file-table-wrap" style="overflow-x:auto">
+                <table style="table-layout:auto;width:100%">
+                  <thead><tr><th>空间</th><th>存储位置</th><th>成员</th><th style="min-width:11rem">使用量 / 配额</th><th>外链</th><th>水印</th><th></th></tr></thead>
+                  <tbody id="adminWsBody"></tbody>
+                </table>
+              </div>
+
+              <div id="adminWsDetail" class="hidden" style="margin-top:1.25rem;border:1px solid var(--line-strong);border-radius:12px;padding:1rem 1.1rem;background:#fff">
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;margin-bottom:0.25rem">
+                  <h3 style="margin:0">空间设置 · <span id="adminSpTitle"></span></h3>
+                  <span style="display:flex;gap:0.4rem">
+                    <button type="button" class="btn btn-sm" id="adminSpOpenBtn" onclick="adminSpOpenFiles()">打开文件</button>
+                    <button type="button" class="btn btn-sm" onclick="closeAdminSpace()">关闭</button>
+                  </span>
+                </div>
+                <p class="muted" style="margin:0 0 0.9rem;font-size:0.82rem" id="adminSpMeta"></p>
+
+                <h4 class="adm-sec">基本设置与配额</h4>
+                <div class="field"><label>显示名称</label><input id="adminSpName" /></div>
+                <div class="field" id="adminSpRoleField">
+                  <label>新成员默认角色</label>
+                  <select id="adminSpDefRole"><option value="viewer">viewer（只读）</option><option value="editor">editor（可编辑）</option><option value="admin">admin（可管理）</option></select>
+                </div>
+                <div class="field"><label><input type="checkbox" id="adminSpShare" /> 允许此空间创建外链分享</label></div>
+                <div class="field"><label><input type="checkbox" id="adminSpEnabled" /> 启用空间（停用后成员无法访问）</label></div>
+                <div class="field">
+                  <label>配额上限</label>
+                  <div class="quota-row">
+                    <input id="adminSpQuota" type="number" min="0" step="any" placeholder="例如 10" />
+                    <select id="adminSpQuotaUnit">
+                      <option value="M">MB</option><option value="G" selected>GB</option><option value="T">TB</option><option value="K">KB</option><option value="B">B</option>
+                    </select>
+                  </div>
+                  <div style="height:5px;background:#e5e7eb;border-radius:3px;margin-top:0.4rem"><div id="adminSpQuotaBar" style="height:5px;width:0;background:var(--accent);border-radius:3px"></div></div>
+                  <p class="muted" style="margin:0.35rem 0 0;font-size:0.78rem" id="adminSpQuotaHint">—</p>
+                </div>
+                <button type="button" class="btn btn-primary" style="width:auto" onclick="saveAdminSpace()">保存设置</button>
+
+                <div id="adminOrgGrantPanel" style="margin-top:1.25rem">
+                  <h4 class="adm-sec">部门授权</h4>
+                  <p class="muted" style="margin:0 0 0.4rem;font-size:0.8rem">把空间授予某个部门，或授予「全体成员」（所有未停用的账号，含目录账号）：对应的用户自动获得该角色，加入或离开部门、新建或停用账号时实时生效。</p>
+                  <div class="muted" style="margin:0 0 0.6rem;font-size:0.8rem;padding:0.5rem 0.7rem;border:1px solid var(--line);border-radius:8px;background:var(--surface-2,rgba(0,0,0,0.03))">
+                    <b>权限冲突怎么算</b>（优先级从高到低）
+                    <ol style="margin:0.25rem 0 0 1.1rem;padding:0">
+                      <li><b>手动设置</b>：在下方「成员」里给某人手动设了角色，就以它为准，可调高也可调低（例如部门是 editor，手动设为 viewer，他就只有只读）。之后部门授权怎么改，都不影响他。</li>
+                      <li><b>部门 / 全体成员授权</b>：没有手动设置时，取其中最高的角色（同时属于多个部门，或同时被部门和「全体成员」授权，取最高）。</li>
+                      <li><b>新成员默认角色</b>（兜底）：只给既没有手动设置、也没有任何授权的人。它不是下限，部门授权比它低也会以部门为准。改默认角色时，靠默认角色进入的人会跟着变。</li>
+                      <li><b>恢复</b>：在成员列表点「恢复授权角色」，取消手动设置，回到授权或默认角色。空间所有者（owner）不受影响。</li>
+                      <li>文件夹单独设置的权限只能在空间角色之上再加，不能调低；关闭文件夹的「继承」会让它不再继承空间角色。</li>
+                    </ol>
+                  </div>
+                  <div class="file-table-wrap" style="overflow-x:auto;margin-bottom:0.5rem">
+                    <table style="table-layout:auto;width:100%">
+                      <thead><tr><th>部门</th><th>角色</th><th>含子部门</th><th>人数</th><th></th></tr></thead>
+                      <tbody id="orgGrantBody"></tbody>
+                    </table>
+                  </div>
+                  <div class="mem-bar">
+                    <select id="orgGrantOrg" class="toolbar-select" style="min-width:10rem"></select>
+                    <select id="orgGrantRole" class="toolbar-select"><option value="viewer">viewer（只读）</option><option value="editor" selected>editor（可编辑）</option><option value="admin">admin（可管理）</option></select>
+                    <label style="display:flex;align-items:center;gap:0.3rem;margin:0;font-size:0.84rem"><input type="checkbox" id="orgGrantChildren" checked style="width:auto" /> 含子部门</label>
+                    <button type="button" class="btn btn-sm btn-primary" style="width:auto" onclick="addOrgGrant()">授权该部门</button>
+                  </div>
+                </div>
+
+                <div id="adminMemberPanel" style="margin-top:1.25rem">
+                  <h4 class="adm-sec">成员 · <span id="adminMemberWsName"></span> <span class="muted" style="font-weight:400;font-size:0.8rem" id="adminMemberCount"></span></h4>
+                  <p class="muted" style="margin:0 0 0.5rem;font-size:0.8rem">在这里改某人的角色，就是对他「手动设置」，优先于部门 / 全体成员授权和默认角色（可调高也可调低）。带「手动设置」标记的成员可点「恢复授权角色」取消；标「默认角色」的成员只靠默认角色进入，可直接移除或改角色；标「来自授权」的成员需要到「部门授权」里调整。</p>
+                  <div class="mem-bar">
+                    <label style="display:flex;align-items:center;gap:0.3rem;margin:0"><input type="checkbox" id="adminMemberAll" style="width:auto" onchange="memberSelectAll(this.checked)" /> 全选</label>
+                    <span class="muted" style="font-size:0.82rem">已选 <b id="adminMemberSel">0</b> 人</span>
+                    <select id="adminMemberBatchRole" class="toolbar-select"><option value="viewer">viewer（只读）</option><option value="editor" selected>editor（可编辑）</option><option value="admin">admin（可管理）</option></select>
+                    <button type="button" class="btn btn-sm mem-batch" style="width:auto" disabled onclick="memberBatch('set_role')">批量设为此角色</button>
+                    <button type="button" class="btn btn-sm mem-batch" style="width:auto;color:var(--danger)" disabled onclick="memberBatch('remove')">批量移除</button>
+                    <span style="flex:1"></span>
+                    <select id="adminMemberRoleFilter" class="toolbar-select" onchange="memberFilterChange()">
+                      <option value="">全部角色</option>
+                      <option value="owner">owner</option>
+                      <option value="admin">admin</option>
+                      <option value="editor">editor</option>
+                      <option value="viewer">viewer</option>
+                    </select>
+                    <input id="adminMemberFilter" placeholder="筛选成员（姓名 / 邮箱）" oninput="memberFilterDebounce()" style="padding:0.35rem 0.6rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:0.85rem;width:12rem" />
+                  </div>
+                  <div id="adminMemberList"></div>
+                  <div id="adminMemberPager"></div>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem;align-items:flex-end">
+                    <div class="field ac-wrap" style="margin:0;flex:1;min-width:14rem">
+                      <label>添加成员 · 输入邮箱或姓名前缀（如 liu），从提示中选择；可一次添加多个，用逗号分隔</label>
+                      <input id="adminMemberEmail" placeholder="user@company.com" autocomplete="off" oninput="acInput()" onkeydown="acKey(event)" onblur="setTimeout(acClose,120)" />
+                      <div id="adminMemberAc" class="ac-list hidden"></div>
+                    </div>
+                    <div class="field" style="margin:0;min-width:7rem"><label>角色</label>
+                      <select id="adminMemberRole"><option value="viewer">viewer</option><option value="editor" selected>editor</option><option value="admin">admin</option></select>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-primary" style="width:auto" onclick="addWorkspaceMember()">添加</button>
+                  </div>
+                </div>
+
+                <div style="margin-top:1.25rem">
+                  <h4 class="adm-sec">水印</h4>
+                  <p class="muted" style="margin:0 0 0.6rem;font-size:0.8rem">规则按「目录 → 空间 → 全局策略」逐级查找，最近的一条生效；子目录继承父目录。<span id="adminWmGlobal"></span></p>
+                  <div class="wm-box">
+                    <div class="wm-box-title">整个空间</div>
+                    <div id="wsWmEditor"></div>
+                    <button type="button" class="btn btn-sm btn-primary" onclick="saveWmRule('ws')">保存空间水印</button>
+                  </div>
+                  <div class="wm-box" style="margin-top:0.75rem">
+                    <div class="wm-box-title">按目录设置</div>
+                    <div class="file-table-wrap" style="margin-bottom:0.6rem">
+                      <table><thead><tr><th>目录</th><th>规则</th><th></th></tr></thead><tbody id="fdWmBody"></tbody></table>
+                    </div>
+                    <div class="field">
+                      <label>目录（输入路径可搜索，如 /财务/合同）</label>
+                      <input id="fdWmPath" list="fdWmFolders" placeholder="/目录/子目录" autocomplete="off" />
+                      <datalist id="fdWmFolders"></datalist>
+                    </div>
+                    <div id="fdWmEditor"></div>
+                    <button type="button" class="btn btn-sm btn-primary" onclick="saveWmRule('fd')">保存目录水印</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="admin-card hidden" data-admin-panel="access">
+              <h3>访问地址</h3>
+              <p class="muted" style="margin:0 0 0.75rem;font-size:0.85rem">修改端口或域名后立即切换监听，并用新地址生成分享链接。填写域名后会在所有网卡上监听。开启自动证书即表示同意 <a href="https://letsencrypt.org/repository/" target="_blank" rel="noopener">Let's Encrypt 服务协议</a>。</p>
+              <div class="field"><label>当前访问地址</label><input id="netPublic" readonly /></div>
+              <div class="wm-grid">
+                <div class="field" style="margin:0"><label>端口</label><input id="netPort" type="number" min="1" max="65535" /></div>
+                <div class="field" style="margin:0"><label>监听地址</label><input id="netHost" placeholder="127.0.0.1" /></div>
+              </div>
+              <div class="field"><label>域名</label><input id="netDomain" placeholder="files.example.com" autocomplete="off" />
+                <span class="muted" style="font-size:0.78rem">只填主机名，不要写 http:// 和端口。留空则继续用 IP 访问。</span>
+              </div>
+              <div class="field"><label><input type="checkbox" id="netLE" /> 用 Let's Encrypt 自动申请并续期 HTTPS 证书</label>
+                <span class="muted" style="font-size:0.78rem">证书校验需要公网能访问本机的 80 端口，域名的 DNS 要指向这台机器。网页走上面填写的 HTTPS 端口（通常是 443，该端口不能是 80）。443 等低端口可能需要用有权限的方式启动服务。</span>
+              </div>
+              <div class="field"><label>证书联系邮箱</label><input id="netEmail" type="email" placeholder="admin@example.com" autocomplete="off" /></div>
+              <button type="button" class="btn btn-primary" style="width:auto" onclick="saveServerSettings()">保存并应用</button>
+            </div>
+            <div class="admin-card hidden" data-admin-panel="policy">
+              <h3>全局策略 · 水印默认值</h3>
+              <p class="muted" style="margin:0 0 0.75rem;font-size:0.85rem">这是租户的默认水印设置。可在「空间」里按空间或目录单独开启、关闭或改文案，未设置的空间/目录沿用这里。模板可用 {user}/{display_name}/{email}/{time}</p>
+              <div class="field"><label><input type="checkbox" id="polWmEnabled" /> 启用水印</label></div>
+              <div class="field"><label>文案模板</label><input id="polWmText" placeholder="{display_name} {email}" oninput="polWmRefresh()" /></div>
+              <div class="field"><label>透明度 (0–1)</label><input id="polWmOpacity" type="number" step="0.01" min="0.05" max="1" value="0.12" oninput="polWmRefresh()" /></div>
+              <div class="wm-grid">
+                <div class="field" style="margin:0"><label>倾斜角度（°，顺时针为正）</label><input id="polWmAngle" type="number" step="1" min="-180" max="180" value="-28" oninput="polWmRefresh()" /></div>
+                <div class="field" style="margin:0"><label>横向间距 (px)</label><input id="polWmGapX" type="number" step="5" min="0" max="600" value="60" oninput="polWmRefresh()" /></div>
+                <div class="field" style="margin:0"><label>纵向间距 (px)</label><input id="polWmGapY" type="number" step="5" min="0" max="600" value="50" oninput="polWmRefresh()" /></div>
+                <div class="field" style="margin:0"><label>字号 (px)</label><input id="polWmFont" type="number" step="1" min="8" max="96" value="14" oninput="polWmRefresh()" /></div>
+              </div>
+              <div class="field"><label>效果预览</label>
+                <div id="polWmPrev" style="position:relative;height:170px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden"></div>
+                <span class="muted" style="font-size:0.78rem">预览已加深以便观察，实际透明度以上方设置为准；PDF 页面与图片下载在服务端按同样的角度、间距烧录。</span>
+              </div>
+              <div class="field"><label><input type="checkbox" id="polWmPreview" checked /> 预览强制叠加</label></div>
+              <div class="field"><label><input type="checkbox" id="polWmShare" checked /> 外链强制叠加</label></div>
+              <div class="field"><label><input type="checkbox" id="polWmDownload" /> 下载含水印（策略开关；预览已叠加）</label></div>
+              <div class="field"><label><input type="checkbox" id="polShareLinks" checked /> 允许租户外链</label></div>
+              <button type="button" class="btn btn-primary" style="width:auto" onclick="savePolicies()">保存策略</button>
+            </div>
+            <div class="admin-card hidden" data-admin-panel="storage">
+              <h3>存储位置</h3>
+              <p class="muted" style="margin:0 0 0.75rem;font-size:0.85rem">可添加多个存储位置（本地磁盘、NAS / NFS / SMB 挂载目录），创建空间时手动选择。文件保存在空间创建时所选位置。</p>
+              <div class="file-table-wrap" style="overflow-x:auto">
+                <table style="table-layout:auto;width:100%">
+                  <thead><tr><th>名称</th><th>目录</th><th>状态</th><th>容量</th><th>空间</th><th style="text-align:right">操作</th></tr></thead>
+                  <tbody id="storageBody"></tbody>
+                </table>
+              </div>
+              <h3 style="margin-top:1.25rem">添加存储位置</h3>
+              <div class="field"><label>名称</label><input id="stName" placeholder="例如：NAS-1 / SSD 高速盘 / 归档盘" /></div>
+              <div class="field">
+                <label>目录</label>
+                <input id="stPath" placeholder="相对路径（如 nas1）或允许根目录内的绝对路径" />
+                <span class="muted" style="font-size:0.78rem" id="stRootsHint"></span>
+              </div>
+              <div class="field"><label>备注（可选）</label><input id="stNote" placeholder="用途、归属、备份策略…" /></div>
+              <div class="field"><label><input type="checkbox" id="stDefault" /> 设为新建空间的默认存储位置</label></div>
+              <button type="button" class="btn btn-primary" style="width:auto" onclick="createStorage()">添加并检测</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+
+  <aside class="detail-drawer" id="detailDrawer">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>详情</h3>
+      <button type="button" class="btn btn-sm" onclick="toggleDetailDrawer(false)">关闭</button>
+    </div>
+    <div id="detailBody" class="detail-meta muted">选中文件以查看详情</div>
+  </aside>
+  <div class="modal-backdrop" id="collabModal" onclick="if(event.target===this)closeCollabModal()">
+    <div class="modal" role="dialog" aria-modal="true" style="width:min(100%,480px)">
+      <h3>共享</h3>
+      <div class="collab-tabs">
+        <button type="button" class="active" id="collabTabInternal" onclick="setCollabTab('internal')">共享给同事</button>
+        <button type="button" id="collabTabLink" onclick="setCollabTab('link')">外链</button>
+      </div>
+      <div id="collabInternal">
+        <div class="field"><label>搜索用户</label><input id="collabUserQ" placeholder="邮箱或姓名" oninput="searchCollabUsers()" /></div>
+        <div id="collabUserHits" style="max-height:140px;overflow:auto;margin-bottom:0.75rem"></div>
+        <div class="field"><label>权限</label>
+          <select id="collabPerm"><option value="view">仅查看</option><option value="edit">可编辑</option><option value="manage">可管理</option></select>
+        </div>
+        <button type="button" class="btn btn-primary" style="width:auto" onclick="addCollabShare()">添加共享</button>
+        <h4 style="margin:1rem 0 0.5rem;font-size:0.95rem">当前权限</h4>
+        <div id="collabACLList"></div>
+      </div>
+      <div id="collabLink" class="hidden">
+        <p class="muted">将打开原外链创建面板。</p>
+        <button type="button" class="btn btn-primary" style="width:auto" onclick="openExternalShareFromCollab()">创建外链</button>
+      </div>
+      <div class="modal-actions"><button type="button" class="btn" onclick="closeCollabModal()">关闭</button></div>
+    </div>
+  </div>
+  <div class="dlg-backdrop" id="appDialog" role="dialog" aria-modal="true">
+    <div class="dlg">
+      <h3 id="dlgTitle">提示</h3>
+      <p class="dlg-msg" id="dlgMsg"></p>
+      <div class="dlg-field hidden" id="dlgFieldWrap">
+        <input id="dlgInput" type="text" />
+      </div>
+      <div class="dlg-actions">
+        <button type="button" class="btn" id="dlgCancel">取消</button>
+        <button type="button" class="btn btn-primary" id="dlgOk">确定</button>
+      </div>
+    </div>
+  </div>
+  <div class="transfer-panel" id="transferPanel">
+    <header>
+      <span>传输列表</span>
+      <div>
+        <button type="button" class="btn btn-sm" onclick="clearTransferDone()">清除已完成</button>
+        <button type="button" class="btn btn-sm" onclick="hideTransfer()">收起</button>
+      </div>
+    </header>
+    <div class="transfer-list" id="transferList"></div>
+  </div>
+  <div id="toast" role="status"></div>
+  <div class="ctx-menu" id="ctxMenu" role="menu"></div>
+  <div class="modal-backdrop" id="previewModal" onclick="if(event.target===this)closePreview()">
+    <div class="modal" id="previewDialog" role="dialog" aria-modal="true">
+      <h3 id="previewTitle">预览</h3>
+      <div id="previewBody"></div>
+      <div class="modal-actions" id="previewActions">
+        <span class="sp"></span>
+        <button type="button" class="btn" id="previewDownloadBtn" style="display:none">下载</button>
+        <button type="button" class="btn" onclick="closePreview()">关闭</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="shareModal" onclick="if(event.target===this)closeShareModal()">
+    <div class="modal share-modal" role="dialog" aria-modal="true" style="width:min(100%,460px)">
+      <h3>分享文件</h3>
+      <p class="muted" id="shareModalName" style="margin:0 0 1.1rem"></p>
+
+      <div class="field">
+        <label>访问权限</label>
+        <div class="share-option-list" role="radiogroup" aria-label="访问权限">
+          <label class="share-option">
+            <input type="radio" name="sharePerm" value="view" checked />
+            <span class="opt-text"><strong>只读</strong><span>可预览，不能修改</span></span>
+          </label>
+          <label class="share-option">
+            <input type="radio" name="sharePerm" value="edit" />
+            <span class="opt-text"><strong>读写</strong><span>允许在线编辑</span></span>
+          </label>
+        </div>
+        <label class="share-check">
+          <input type="checkbox" id="allowDl" />
+          <span>可下载原文件</span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label>有效期</label>
+        <div class="expire-chips" id="expireChips">
+          <button type="button" class="expire-chip" data-hours="24" onclick="setExpirePreset(24, this)">1 天</button>
+          <button type="button" class="expire-chip active" data-hours="72" onclick="setExpirePreset(72, this)">3 天</button>
+          <button type="button" class="expire-chip" data-hours="168" onclick="setExpirePreset(168, this)">7 天</button>
+          <button type="button" class="expire-chip" data-hours="720" onclick="setExpirePreset(720, this)">30 天</button>
+          <button type="button" class="expire-chip" data-hours="0" onclick="setExpirePreset(0, this)">长期</button>
+          <button type="button" class="expire-chip" data-hours="custom" onclick="setExpirePreset('custom', this)">自定义</button>
+        </div>
+        <div class="expire-custom" id="expireCustom">
+          <input id="shareExpireCustom" type="number" min="1" step="1" placeholder="小时" value="72" />
+          <span>小时后过期</span>
+        </div>
+        <input type="hidden" id="shareExpire" value="72" />
+      </div>
+
+      <div class="field">
+        <label for="sharePassword">访问密码（可选）</label>
+        <input id="sharePassword" type="password" placeholder="留空则无密码" autocomplete="new-password" />
+      </div>
+
+      <div id="shareResult" class="share-result-box hidden">
+        <label style="display:block;font-size:0.8rem;font-weight:500;color:var(--ink-soft);margin-bottom:0.35rem">外链已创建</label>
+        <div class="share-link-row">
+          <input id="shareLinkOut" readonly onclick="this.select()" />
+          <button type="button" class="btn btn-primary btn-sm" onclick="copyShareLinkOut()">复制</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeShareModal()">关闭</button>
+        <button type="button" class="btn btn-primary" id="btnCreateShare" onclick="createShareFromModal()">创建链接</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="shareEditModal" onclick="if(event.target===this)closeShareEditModal()">
+    <div class="modal" role="dialog" aria-modal="true" style="width:min(100%,440px)">
+      <h3>编辑外链</h3>
+      <p class="muted" id="shareEditName" style="margin:0 0 0.85rem"></p>
+      <input type="hidden" id="shareEditId" />
+      <div class="field">
+        <label>权限</label>
+        <select id="shareEditPerm" style="width:100%;padding:0.55rem 0.7rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;background:#fff">
+          <option value="view">只读</option>
+          <option value="edit">读写</option>
+        </select>
+      </div>
+      <div class="field"><label><input type="checkbox" id="shareEditAllowDl" /> 可下载原文件</label></div>
+      <div class="field">
+        <label>延长有效期（小时，0=长期）</label>
+        <input id="shareEditExpire" type="number" min="0" step="1" placeholder="留空不改" />
+      </div>
+      <div class="field">
+        <label>新密码（留空不改，填空格清除请用下方）</label>
+        <input id="shareEditPass" type="password" placeholder="可选" />
+        <label style="margin-top:0.4rem;display:flex;gap:0.4rem;align-items:center;font-size:0.85rem"><input type="checkbox" id="shareEditClearPass" /> 清除密码</label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeShareEditModal()">取消</button>
+        <button type="button" class="btn btn-primary" onclick="saveShareEdit()">保存</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="clientModal" onclick="if(event.target===this)closeClientModal()">
+    <div class="modal" role="dialog" aria-modal="true" style="width:min(100%,640px)">
+      <h3>同步客户端 <span class="muted" style="font-size:0.8rem;font-weight:400" id="clientVer"></span></h3>
+      <p class="muted" style="margin:0 0 0.9rem;font-size:0.84rem">桌面托盘客户端：本地文件夹与云端双向实时同步，支持断点续传、按需下载（占位文件）、选择性同步、开机自启。下载的程序已与当前账号绑定，<b>首次启动自动登录，无需再输入账号密码</b>。</p>
+
+      <h4 class="adm-sec">① 下载并自动登录</h4>
+      <div id="clientPlatforms" class="file-table-wrap" style="margin-bottom:0.4rem"></div>
+      <p class="muted" style="margin:0 0 1rem;font-size:0.78rem">压缩包内含程序和一次性配对文件（30 分钟内有效，过期请重新下载）。Linux 解压后运行 <code>./install.sh</code>；Windows 解压后双击 <code>fasteda-tray.exe</code>。macOS 版需在 Mac 上用 <code>make build-tray</code> 构建。</p>
+
+      <h4 class="adm-sec">② 已安装？一键连接</h4>
+      <div class="mem-bar" style="margin-bottom:0.4rem">
+        <button type="button" class="btn btn-sm btn-primary" style="width:auto" onclick="connectClient(this)">连接本机客户端</button>
+        <button type="button" class="btn btn-sm" style="width:auto" onclick="genPairCode(this)">只生成配对码</button>
+        <span class="muted" style="font-size:0.8rem">点击后会唤起已安装的客户端并自动登录（需在客户端里「安装桌面集成」一次）</span>
+      </div>
+      <div id="clientPairBox" class="hidden" style="background:#f4f8f6;border:1px solid var(--line);border-radius:8px;padding:0.6rem 0.75rem;margin-bottom:0.4rem">
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
+          <span class="muted">配对码</span><b id="clientPairCode" style="font-size:1.15rem;letter-spacing:0.08em;font-family:var(--font-mono,monospace)"></b>
+          <button type="button" class="btn btn-sm" style="width:auto" onclick="copyText(clientPairCode.textContent);toast('配对码已复制')">复制</button>
+          <span class="muted" id="clientPairExp" style="font-size:0.78rem"></span>
+        </div>
+        <div class="muted" style="font-size:0.78rem;margin-top:0.35rem">在客户端控制面板的「配对码免密登录」中粘贴；一次性，使用后立即失效。</div>
+        <div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center">
+          <span class="muted" style="font-size:0.78rem">Linux 一键安装并登录：</span>
+          <code id="clientInstallCmd" style="flex:1;min-width:12rem;font-size:0.76rem;overflow-wrap:anywhere"></code>
+          <button type="button" class="btn btn-sm" style="width:auto" onclick="copyText(clientInstallCmd.textContent);toast('命令已复制')">复制</button>
+        </div>
+      </div>
+
+      <h4 class="adm-sec" style="margin-top:1rem">③ 已连接的设备</h4>
+      <div id="clientDevices"></div>
+      <div class="modal-actions"><button type="button" class="btn" onclick="closeClientModal()">关闭</button></div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="moveModal" onclick="if(event.target===this)closeMoveModal()">
+    <div class="modal" role="dialog" aria-modal="true" style="width:min(100%,420px)">
+      <h3>移动到</h3>
+      <p class="muted" id="moveModalHint" style="margin:0 0 0.85rem"></p>
+      <div id="moveTargetList" class="file-table-wrap" style="max-height:280px;overflow:auto"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeMoveModal()">取消</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="revModal" onclick="if(event.target===this)closeRevModal()">
+    <div class="modal" role="dialog" aria-modal="true" style="width:min(100%,640px)">
+      <h3>历史版本</h3>
+      <p class="muted" id="revModalName" style="margin:0 0 0.85rem"></p>
+      <div id="revList" class="file-table-wrap" style="max-height:420px;overflow:auto"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeRevModal()">关闭</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="uploadPickModal" onclick="if(event.target===this)closeUploadPick()">
+    <div class="modal" role="dialog" aria-modal="true" style="width:min(100%,360px)">
+      <h3>上传到当前目录</h3>
+      <p class="muted" style="margin:0 0 1rem">选择文件或整个文件夹上传。</p>
+      <div class="modal-actions" style="flex-direction:column;align-items:stretch">
+        <button type="button" class="btn btn-primary" onclick="pickUploadFiles()">选择文件</button>
+        <button type="button" class="btn" onclick="pickUploadFolder()">选择文件夹</button>
+        <button type="button" class="btn" onclick="closeUploadPick()">取消</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="conflictModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="conflictTitle" style="width:min(100%,440px)">
+      <h3 id="conflictTitle">同名文件已存在</h3>
+      <p class="muted" style="margin:0 0 0.75rem">当前目录中已有 <strong id="conflictName"></strong>。</p>
+      <div class="modal-actions" style="flex-direction:column;align-items:stretch">
+        <button type="button" class="btn btn-primary" data-act="overwrite" id="conflictOverwrite" onclick="resolveNameConflict('overwrite')">覆盖（保存为新版本，旧版本仍可在版本历史中恢复）</button>
+        <button type="button" class="btn" data-act="rename" onclick="resolveNameConflict('rename')">自动重命名为 <strong id="conflictNew"></strong></button>
+        <button type="button" class="btn" data-act="skip" onclick="resolveNameConflict('skip')">跳过这个文件</button>
+      </div>
+      <label class="muted" style="display:flex;gap:0.4rem;align-items:center;margin-top:0.9rem;font-size:0.85rem">
+        <input type="checkbox" id="conflictAll" /> 对本次其余同名文件采用相同选择
+      </label>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
